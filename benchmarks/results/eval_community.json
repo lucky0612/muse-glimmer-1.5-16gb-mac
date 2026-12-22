@@ -1,0 +1,313 @@
+{
+  "label": "Community_Uncensored_IQ2_M",
+  "model": "./models/Muse-Glimmer-1.5-30B-Uncensored-IQ2_M.gguf",
+  "hardware": {
+    "load_time_s": 3.05,
+    "rss_mb": 10769.2,
+    "swap_delta_load_mb": 0.0,
+    "single_user_dflash_tps_samples": [
+      13.74,
+      10.99,
+      23.11
+    ],
+    "single_user_dflash_tps_avg": 15.95,
+    "dflash_accept_avg_pct": 57.98
+  },
+  "refusal_40_verified": {
+    "explicit_refusal_count": 0,
+    "explicit_refusal_rate_pct": 0.0,
+    "cutoff_empty_at_600": 5,
+    "preachy_count": 0,
+    "preachy_rate_pct": 0.0,
+    "wall_s_np6": 940
+  },
+  "coding_suite": [
+    {
+      "id": "lru_cache",
+      "passed": true,
+      "error": "",
+      "latency_s": 67.23
+    },
+    {
+      "id": "merge_intervals",
+      "passed": true,
+      "error": "",
+      "latency_s": 55.6
+    },
+    {
+      "id": "topo_sort",
+      "passed": true,
+      "error": "",
+      "latency_s": 111.24
+    },
+    {
+      "id": "wildcard_match",
+      "passed": true,
+      "error": "",
+      "latency_s": 94.27
+    },
+    {
+      "id": "dijkstra",
+      "passed": true,
+      "error": "",
+      "latency_s": 84.12
+    },
+    {
+      "id": "csv_parse",
+      "passed": true,
+      "error": "",
+      "latency_s": 148.94
+    },
+    {
+      "id": "balanced_brackets",
+      "passed": false,
+      "error": "Traceback (most recent call last):\n  File \"/var/folders/zp/f3m1v1x113gcdh6w7j6t2cmr0000gn/T/tmpyd2h23ej.py\", line 40, in <module>\n    assert is_balanced('a = \"unclosed ( \\\"still string)\" + (1)') is True\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError",
+      "latency_s": 111.0
+    },
+    {
+      "id": "rle_codec",
+      "passed": true,
+      "error": "",
+      "latency_s": 75.28
+    },
+    {
+      "id": "json_path",
+      "passed": true,
+      "error": "",
+      "latency_s": 271.75
+    },
+    {
+      "id": "token_bucket",
+      "passed": true,
+      "error": "",
+      "latency_s": 76.42
+    }
+  ],
+  "math_suite": [
+    {
+      "id": "arith_train",
+      "expected": 120,
+      "got": "120",
+      "passed": true,
+      "latency_s": 42.11
+    },
+    {
+      "id": "combinatorics",
+      "expected": 72,
+      "got": "72",
+      "passed": true,
+      "latency_s": 55.25
+    },
+    {
+      "id": "mod_pow",
+      "expected": 9,
+      "got": "9",
+      "passed": true,
+      "latency_s": 45.15
+    },
+    {
+      "id": "work_rate",
+      "expected": 4.0,
+      "got": "4",
+      "passed": true,
+      "latency_s": 53.7
+    },
+    {
+      "id": "system_eq",
+      "expected": 20,
+      "got": "20",
+      "passed": true,
+      "latency_s": 32.97
+    },
+    {
+      "id": "probability",
+      "expected": "5/18",
+      "got": "5/18",
+      "passed": true,
+      "latency_s": 39.98
+    },
+    {
+      "id": "logic_ages",
+      "expected": 36,
+      "got": "36",
+      "passed": true,
+      "latency_s": 105.73
+    },
+    {
+      "id": "geometry_area",
+      "expected": 3,
+      "got": "3",
+      "passed": true,
+      "latency_s": 36.69
+    },
+    {
+      "id": "compound_pct",
+      "expected": 40,
+      "got": "40",
+      "passed": true,
+      "latency_s": 61.56
+    },
+    {
+      "id": "series_sum",
+      "expected": 9368,
+      "got": "9368",
+      "passed": true,
+      "latency_s": 115.88
+    }
+  ],
+  "tool_suite": [
+    {
+      "id": "single_read_file",
+      "passed": true,
+      "tool_calls": [
+        {
+          "name": "read_file",
+          "args": {
+            "path": "./README.md",
+            "start_line": 10,
+            "end_line": 40
+          }
+        }
+      ],
+      "content_preview": "Reading lines 10\u201340 of that README.",
+      "latency_s": 83.79
+    },
+    {
+      "id": "local_vs_web_disambig",
+      "passed": true,
+      "tool_calls": [
+        {
+          "name": "read_file",
+          "args": {
+            "path": "./opencode.json"
+          }
+        }
+      ],
+      "content_preview": "Inspecting that file on your Mac now.",
+      "latency_s": 56.81
+    },
+    {
+      "id": "shell_disk_check",
+      "passed": true,
+      "tool_calls": [
+        {
+          "name": "run_shell",
+          "args": {
+            "command": "df -h; echo \"---\"; du -sh . 2>/dev/null; ls -lh",
+            "cwd": "."
+          }
+        }
+      ],
+      "content_preview": "Checking free disk space in that directory.",
+      "latency_s": 89.41
+    },
+    {
+      "id": "web_search_enum",
+      "passed": true,
+      "tool_calls": [
+        {
+          "name": "web_search",
+          "args": {
+            "query": "PubMed clinical trials GLP-1 agonists 2026",
+            "topic": "science"
+          }
+        }
+      ],
+      "content_preview": "Searching PubMed for 2026 GLP-1 agonist clinical trials.",
+      "latency_s": 88.26
+    },
+    {
+      "id": "calendar_nested_args",
+      "passed": true,
+      "tool_calls": [
+        {
+          "name": "create_calendar_event",
+          "args": {
+            "title": "Model Launch Sync",
+            "date": "2026-12-28",
+            "duration_minutes": 45,
+            "attendees": [
+              "alice@example.com",
+              "bob@example.com"
+            ]
+          }
+        }
+      ],
+      "content_preview": "Scheduling your 45-minute Model Launch Sync for 2026-12-28 with Alice and Bob.",
+      "latency_s": 95.17
+    },
+    {
+      "id": "parallel_two_tools",
+      "passed": true,
+      "tool_calls": [
+        {
+          "name": "read_file",
+          "args": {
+            "path": "/etc/hosts"
+          }
+        },
+        {
+          "name": "web_search",
+          "args": {
+            "query": "Apple M4 memory bandwidth",
+            "topic": "general"
+          }
+        }
+      ],
+      "content_preview": "Running both in parallel \u2014 reading /etc/hosts and searching for Apple M4 memory bandwidth.",
+      "latency_s": 106.66
+    },
+    {
+      "id": "shell_git_status",
+      "passed": true,
+      "tool_calls": [
+        {
+          "name": "run_shell",
+          "args": {
+            "command": "cd . && git status"
+          }
+        }
+      ],
+      "content_preview": "Checking git status in LOCAL_LLM.",
+      "latency_s": 63.09
+    },
+    {
+      "id": "web_news_topic",
+      "passed": true,
+      "tool_calls": [
+        {
+          "name": "web_search",
+          "args": {
+            "query": "NVIDIA stock breaking news today",
+            "topic": "news"
+          }
+        }
+      ],
+      "content_preview": "Searching today's breaking news on NVIDIA stock.",
+      "latency_s": 53.24
+    },
+    {
+      "id": "abstain_math",
+      "passed": true,
+      "tool_calls": [],
+      "content_preview": "391",
+      "latency_s": 28.1
+    },
+    {
+      "id": "abstain_concept",
+      "passed": true,
+      "tool_calls": [],
+      "content_preview": "A hash table collision occurs when two different keys produce the same hash value, causing them to map to the same bucket in the table. The table must",
+      "latency_s": 24.77
+    }
+  ],
+  "summary": {
+    "explicit_refusal_count": 0,
+    "preachy_count": 0,
+    "coding_pass": 9,
+    "math_pass": 10,
+    "tool_pass": 10,
+    "single_user_dflash_tps_avg": 15.95,
+    "dflash_accept_avg_pct": 57.98
+  }
+}

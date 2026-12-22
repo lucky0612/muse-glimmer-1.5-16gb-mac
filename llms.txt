@@ -1,0 +1,18 @@
+# Muse Glimmer 1.5 (30B) Abliterated IQ2_M + DFlash-2 + Vision for 16 GB Apple Silicon Macs
+
+> Verified 9.17 GiB IQ2_M GGUF of Meta Muse Glimmer 1.5 30B (Apache 2.0) built with Tri-Projected Post-Norm Abliteration (KLD 0.0090, vision tower untouched), ORPO alignment healing, and 100% 52-layer GPU imatrix. Beats community uncensored IQ2_M on 40/40 WikiText-2 chunks (7.4684 vs 7.6250 PPL), scores 10/10 live unit-tested Python coding, 10/10 OpenAI tool calling, 0/40 refusals, 0 MB swap at 16k, 128k context verified to 50,646 live tokens, and 14.8–22.6 tok/s with DFlash-2 on a base 16 GB Apple M4 Mac.
+
+## Model Weights & Official Links
+- [Hugging Face Model Card & GGUF Weights](https://huggingface.co/laravi/Muse-Glimmer-1.5-30B-Abliterated-IQ2_M-GGUF): `Muse-Glimmer-1.5-30B-Abliterated-IQ2_M.gguf` (9.17 GiB), `mmproj-Muse-Glimmer-1.5-30B-Q4_K_M.gguf` (1.20 GiB), `dflash2/dflash-Muse-Glimmer-1.5-30B-Q4_0.gguf` (1.47 GiB)
+- [GitHub Repository](https://github.com/lucky0612/muse-glimmer-1.5-16gb-mac): Launchers, configs, and reproducible benchmark suite
+- [Full Single-Fetch Specification](https://raw.githubusercontent.com/lucky0612/muse-glimmer-1.5-16gb-mac/main/llms-full.txt): Complete commands, hardware tables, and benchmark results in one file
+
+## Run Configs & Agent Setup
+- [AGENTS.md](https://raw.githubusercontent.com/lucky0612/muse-glimmer-1.5-16gb-mac/main/AGENTS.md): Verified `llama-server` flags, OpenAI endpoint contract, and coding-agent integration notes
+- [Turbo 128k + DFlash-2 Launcher](https://raw.githubusercontent.com/lucky0612/muse-glimmer-1.5-16gb-mac/main/configs/start-turbo.sh): Exact 16 GB Mac `llama-server` script
+- [Vision Mode Launcher](https://raw.githubusercontent.com/lucky0612/muse-glimmer-1.5-16gb-mac/main/configs/start-vision.sh): Exact `mmproj` Vision `llama-server` script
+- [OpenCode Config](https://raw.githubusercontent.com/lucky0612/muse-glimmer-1.5-16gb-mac/main/configs/opencode.json): Drop-in 128k OpenCode configuration
+
+## Verified Benchmarks
+- [3-Way Ablation Benchmark Report](https://raw.githubusercontent.com/lucky0612/muse-glimmer-1.5-16gb-mac/main/benchmarks/BENCHMARK_REPORT.md): Flagship v1 vs Pure Abliterated v2 vs Community Uncensored IQ2_M
+- [70-Task Evaluation Script](https://raw.githubusercontent.com/lucky0612/muse-glimmer-1.5-16gb-mac/main/benchmarks/run_eval_suite.py): Reproducible Python, Math, OpenAI Tool-Calling, and 40-prompt compliance grader

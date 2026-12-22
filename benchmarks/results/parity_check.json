@@ -1,0 +1,42 @@
+{
+  "ours_dflash_parity": {
+    "load_time_s": 3.06,
+    "rss_mb": 10774.8,
+    "swap_delta_load_mb": 0.0,
+    "single_user_dflash_tps_samples": [
+      11.18,
+      10.5,
+      22.57
+    ],
+    "single_user_dflash_tps_avg": 14.75,
+    "dflash_accept_avg_pct": 51.74
+  },
+  "ours_json_path_768": {
+    "passed": true,
+    "error": ""
+  },
+  "ours_balanced_brackets_fixed": {
+    "passed": true,
+    "error": ""
+  },
+  "ours_math_medium_recheck": [
+    {
+      "id": "mod_pow",
+      "passed": true,
+      "got": "9",
+      "expected": 9,
+      "latency_s": 20.41
+    },
+    {
+      "id": "logic_ages",
+      "passed": false,
+      "got": "28",
+      "expected": 36,
+      "latency_s": 44.12
+    }
+  ],
+  "comm_balanced_brackets_fixed": {
+    "passed": true,
+    "error": ""
+  }
+}

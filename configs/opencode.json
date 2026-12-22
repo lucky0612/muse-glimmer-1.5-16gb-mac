@@ -1,0 +1,26 @@
+{
+  "$schema": "https://opencode.ai/config.json",
+  "model": "local-llamacpp/my-glimmer-1.5",
+  "small_model": "local-llamacpp/my-glimmer-1.5",
+  "provider": {
+    "local-llamacpp": {
+      "npm": "@ai-sdk/openai-compatible",
+      "name": "Local Muse Glimmer 1.5 (llama.cpp Metal)",
+      "options": {
+        "baseURL": "http://127.0.0.1:8080/v1",
+        "apiKey": "local-glimmer"
+      },
+      "models": {
+        "my-glimmer-1.5": {
+          "name": "Muse Glimmer 1.5 Abliterated (30B IQ2_M + DFlash-2)",
+          "tool_call": true,
+          "reasoning": true,
+          "limit": {
+            "context": 131072,
+            "output": 16384
+          }
+        }
+      }
+    }
+  }
+}

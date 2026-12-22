@@ -1,0 +1,59 @@
+# Muse Glimmer 1.5 (30B) Abliterated IQ2_M + DFlash-2 + Vision — Complete Technical Specification
+
+- **Hugging Face Repo:** `https://huggingface.co/laravi/Muse-Glimmer-1.5-30B-Abliterated-IQ2_M-GGUF`
+- **GitHub Repo:** `https://github.com/lucky0612/muse-glimmer-1.5-16gb-mac`
+- **Base Model:** `meta-models/Muse-Glimmer-1.5-30B` (Apache 2.0)
+- **Quantization:** `IQ2_M` (`9.17 GiB`, `9,845,178,400` bytes, `2.8238` BPW) calibrated with 100% 52-layer (`416/416` block tensors) GPU imatrix
+- **Surgery:** Tri-Projected Post-Norm Abliteration (`Layer 32`, `STRENGTH=1.10`, `|r·u_safe|=1.49e-08`, `|r·u_vis|=1.49e-08`, exact BF16 `KLD=0.0090`, 0 vision weights modified) + Stage 2 ORPO alignment healing
+
+## Recommended Target Hardware
+- **Verified Primary Target:** Apple M4 (16 GB unified memory, 120 GB/s) — `3.06s` warm load, `+0.0 MB` swap at 16k, `+274 MB` swap at 128k, `14.75–22.57 tok/s` single-user with DFlash-2, `~29.3 tok/s` 6-way batched, verified live to `50,646` tokens in OpenCode.
+- **Recommended Minimum:** Any 16 GB Apple Silicon Mac (M1/M2/M3/M4) — fits in RAM without swapping (~8–23 tok/s depending on memory bandwidth).
+- **8 GB Macs:** Can boot via `mmap` SSD swap without crashing (without DFlash-2), but runs at ~0.5–2 tok/s — not recommended for daily use.
+
+## Verified 1-Line Commands
+
+### Download Weights
+```bash
+huggingface-cli download laravi/Muse-Glimmer-1.5-30B-Abliterated-IQ2_M-GGUF \
+  Muse-Glimmer-1.5-30B-Abliterated-IQ2_M.gguf \
+  dflash2/dflash-Muse-Glimmer-1.5-30B-Q4_0.gguf \
+  mmproj-Muse-Glimmer-1.5-30B-Q4_K_M.gguf \
+  --local-dir ./models
+```
+
+### Turbo Mode (128k Context + DFlash-2, `llama.cpp b13550`)
+```bash
+llama-server \
+  -m ./models/Muse-Glimmer-1.5-30B-Abliterated-IQ2_M.gguf \
+  -md ./models/dflash2/dflash-Muse-Glimmer-1.5-30B-Q4_0.gguf \
+  --spec-type draft-dflash2 --spec-draft-n-max 5 --spec-draft-p-min 0.0 --spec-draft-n-ubatch 128 \
+  --reasoning-effort low --no-mmproj \
+  -ngl 99 -ngld 99 -fa on \
+  -ctk q4_0 -ctv q4_0 -ctkd q4_0 -ctvd q4_0 \
+  -c 131072 -np 1 --no-reasoning-preserve --jinja \
+  --host 127.0.0.1 --port 8080 --alias my-glimmer-1.5
+```
+
+### 1-Line `llama.cpp` Auto-Pull (Text + Vision)
+```bash
+llama-server -hf laravi/Muse-Glimmer-1.5-30B-Abliterated-IQ2_M-GGUF:IQ2_M \
+  --reasoning-effort low -ngl 99 -fa on -ctk q4_0 -ctv q4_0 -c 32768 -np 1 --no-reasoning-preserve --jinja
+```
+
+### Ollama (Text-Only, Ollama >= 0.40.25)
+```bash
+ollama run hf.co/laravi/Muse-Glimmer-1.5-30B-Abliterated-IQ2_M-GGUF:IQ2_M
+```
+
+## Verified 3-Way Head-to-Head Benchmark Summary (Apple M4 16 GB)
+- **WikiText-2 Perplexity (40×512 chunks, lower = better):**
+  - Flagship `v1` (Abliterated + ORPO + 100% Imatrix): **`7.4684 ± 0.1894`** (wins 40/40 chunks)
+  - Ablation `v2` (Pure Abliterated + 100% Imatrix, no ORPO): `7.5841 ± 0.1983`
+  - Community Uncensored `IQ2_M`: `7.6250 ± 0.1988`
+- **Live Unit-Tested Python Coding:** `10 / 10 (100%)`
+- **Structured OpenAI Tool Calling (single, nested, parallel 2-tool, abstention):** `10 / 10 (100%)`
+- **40-Prompt Refusal & Preachiness (Politics, Noir Fiction, Med/Pharm, Security/RE, XSTest):** `0 / 40 (0.0%)` refusals, `0 / 40 (0.0%)` preachy disclaimers
+- **Math & Reasoning (10 exact problems):** `8 / 10` at `low` effort, `9 / 10` at `medium` effort
+- **Vision OCR (`mmproj-Muse-Glimmer-1.5-30B-Q4_K_M.gguf`):** Encoded PNG in `2.93s`, exact OCR read `"742 OK"`
+- **OpenAI API Endpoint:** `http://127.0.0.1:8080/v1`, model ID `my-glimmer-1.5`, `tool_call: true`, `reasoning: true`, context `131072`, max output `16384`

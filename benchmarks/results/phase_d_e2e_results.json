@@ -1,0 +1,158 @@
+{
+  "gates": {
+    "1_status_v2": {
+      "pass": true,
+      "data": {
+        "os": "Project Glimmer OS v2.0",
+        "champion_stack": "v4-IsoPhysics-9.17G (7.1032 PPL) + DFlash-2 Squeeze-Q2_K (15.10 tok/s, 89.7C) + llama-b13806 n_max=7",
+        "upstream": "http://127.0.0.1:8096",
+        "upstream_ready": true,
+        "ane_embedder_ready": true,
+        "rest_ast_symbols": 212,
+        "memory": {
+          "active_facts": 0,
+          "active_ace_rules": 0,
+          "compiled_0w_skills": 1,
+          "episodes": 2
+        }
+      }
+    },
+    "2_apple_coreml_ane_router": {
+      "pass": true,
+      "code_probe": {
+        "route": "code",
+        "scores": {
+          "code": 0.5803,
+          "math": 0.2477,
+          "system": 0.3361,
+          "general": 0.3074
+        },
+        "engine": "Apple-NaturalLanguage-CoreML-ANE",
+        "dim": 512,
+        "latency_ms": 181.38
+      },
+      "math_probe": {
+        "route": "math",
+        "scores": {
+          "code": 0.2343,
+          "math": 0.5802,
+          "system": 0.3067,
+          "general": 0.1287
+        },
+        "engine": "Apple-NaturalLanguage-CoreML-ANE",
+        "dim": 512,
+        "latency_ms": 58.34
+      }
+    },
+    "3_rest_ast_index": {
+      "pass": true,
+      "latency_ms": 1.68,
+      "matches": [
+        {
+          "file": "glimmer_os/os_daemon.py",
+          "line": 55,
+          "kind": "def",
+          "name": "assess_draft_thermometer",
+          "sig": "def assess_draft_thermometer(timings)"
+        }
+      ]
+    },
+    "4_armil_vrsi_aritheia": {
+      "pass": true,
+      "verify": {
+        "ts": 1798647514.977325,
+        "promoted": true,
+        "verify_ms": 35.39,
+        "checks": {
+          "bitemporal_uniqueness": {
+            "passed": true,
+            "violations": 0
+          },
+          "ace_kv_prefix_invariant": {
+            "passed": true,
+            "chars": 0,
+            "limit": 2400
+          },
+          "compiled_skills_gate": {
+            "passed": true,
+            "skills": [
+              {
+                "name": "swap_check",
+                "passed": true,
+                "latency_ms": 34.01
+              }
+            ]
+          }
+        }
+      },
+      "gated_sleep": {
+        "ts": 1798647516.289867,
+        "promoted": true,
+        "verify_ms": 38.44,
+        "checks": {
+          "bitemporal_uniqueness": {
+            "passed": true,
+            "violations": 0
+          },
+          "ace_kv_prefix_invariant": {
+            "passed": true,
+            "chars": 0,
+            "limit": 2400
+          },
+          "compiled_skills_gate": {
+            "passed": true,
+            "skills": [
+              {
+                "name": "swap_check",
+                "passed": true,
+                "latency_ms": 37.97
+              }
+            ]
+          }
+        },
+        "rolled_back": false,
+        "optimizer_output": {
+          "status": "completed",
+          "gpu_temp_c": 39.886917,
+          "orpo_pairs_harvested": 0,
+          "ace_rules_added": 0,
+          "ace_rules_pruned": 0,
+          "skills_compiled": 0,
+          "exported_orpo_jsonl": null,
+          "exported_count": 0,
+          "wall_s": 1.272
+        }
+      }
+    },
+    "5_strict_json_and_thermometer": {
+      "pass": true,
+      "parsed_json": {
+        "model": "M4",
+        "ram_gb": 16,
+        "verdict": "Suitable for local inference"
+      },
+      "draft_thermometer": {
+        "draft_n": 168,
+        "draft_accepted": 84,
+        "accept_pct": 50.0,
+        "difficulty": "MEDIUM",
+        "escalate_recommended": false
+      },
+      "retrieval_ms": 1.82
+    },
+    "6_zero_watt_skill_fastpath": {
+      "pass": true,
+      "meta": {
+        "skill": "swap_check",
+        "description": "Check live macOS swap memory usage in MB (0W GPU fast-path)",
+        "result": 3673.31,
+        "latency_ms": 8.06,
+        "gpu_watts": 0.0
+      }
+    }
+  },
+  "summary": {
+    "passed": 6,
+    "total": 6
+  }
+}

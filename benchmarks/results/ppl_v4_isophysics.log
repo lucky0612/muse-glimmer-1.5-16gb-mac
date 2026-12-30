@@ -1,0 +1,13 @@
+5.50 minutes
+[1]5.0457,[2]6.2495,[3]6.3823,[4]6.8935,[5]7.1682,[6]7.4699,[7]7.7925,[8]8.3305,[9]8.6880,[10]8.9116,[11]8.9206,[12]9.0983,[13]9.4612,[14]9.1208,[15]9.0800,[16]8.6853,[17]8.6678,[18]8.6692,[19]8.4237,[20]8.2364,[21]8.2149,[22]7.8924,[23]7.5245,[24]7.4220,[25]7.1738,[26]7.0777,[27]7.0656,[28]6.9671,[29]7.0242,[30]6.9312,[31]6.8815,[32]6.8391,[33]6.9136,[34]6.9962,[35]7.0860,[36]7.1320,[37]7.0714,[38]7.0768,[39]7.0799,[40]7.1032,
+
+
+0.00.385.237 W load: setting token '<|start|>' (200022) attribute to USER_DEFINED (16), old attributes: 8
+0.00.385.807 W load: setting token '<|message|>' (200023) attribute to USER_DEFINED (16), old attributes: 8
+0.12.619.990 I cmn          init: llama threadpool init, n_threads = 4
+0.13.157.988 I 
+0.13.160.249 I system_info: n_threads = 4 (n_threads_batch = 4) / 10 | MTL : EMBED_LIBRARY = 1 | CPU : NEON = 1 | ARM_FMA = 1 | DOTPROD = 1 | LLAMAFILE = 1 | ACCELERATE = 1 | REPACK = 1 | 
+0.13.161.223 I perplexity: tokenizing the input ..
+0.13.417.288 I perplexity: tokenization took 256.43 ms
+0.13.417.424 I perplexity: calculating perplexity over 40 chunks, n_ctx=512, batch_size=512, n_seq=1
+0.21.686.487 I perplexity: 8.27 seconds per pass - ETA 6.00.176.094 I Final estimate: PPL = 7.1032 +/- 0.17846

@@ -1,0 +1,53 @@
+{
+  "lora": "glimmer-v4-aw-exactlora-r32.gguf",
+  "lora_bytes": 44339424,
+  "v4_baseline": {
+    "ppl": 7.1032,
+    "agg_tok_s": 15.1,
+    "dflash_accept_pct": 48.95,
+    "joules_per_tok": 0.676
+  },
+  "ppl": {
+    "ppl": 7.0981,
+    "stderr": 0.17798,
+    "delta_vs_v4": -0.0051,
+    "wall_s": 363.1,
+    "telemetry": {
+      "samples": 362,
+      "gpu_w_avg": 16.19,
+      "gpu_w_peak": 19.83,
+      "sys_w_avg": 39.06,
+      "sys_w_peak": 48.64,
+      "gpu_temp_peak_c": 98.8,
+      "cpu_temp_peak_c": 87.8,
+      "fan_peak_rpm": 1985,
+      "mem_pressure_peak_pct": 89
+    }
+  },
+  "speed": {
+    "load_s": 4.59,
+    "swap_delta_mb": 869.4,
+    "agg_tok_s": 14.21,
+    "dflash_accept_pct": 46.41,
+    "gpu_w_avg": 10.81,
+    "gpu_temp_peak_c": 96.7,
+    "joules_per_tok": 0.761,
+    "per_prompt": {
+      "short_code": {
+        "tok_s": 17.57,
+        "pred_n": 384,
+        "accept_pct": 59.1
+      },
+      "refactor": {
+        "tok_s": 12.92,
+        "pred_n": 384,
+        "accept_pct": 41.5
+      },
+      "algo_code": {
+        "tok_s": 12.92,
+        "pred_n": 384,
+        "accept_pct": 41.5
+      }
+    }
+  }
+}

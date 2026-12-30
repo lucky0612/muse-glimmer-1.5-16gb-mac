@@ -1,5 +1,6 @@
 #!/usr/bin/env bash
-# Muse Glimmer 1.5 (30B) — Vision Mode (mmproj OCR / Charts / Screenshots) for 16 GB Apple Silicon Macs
+# Muse Glimmer 1.5 (30B) v2.0 — Vision Mode (mmproj OCR / Charts / Screenshots) for 16 GB Apple Silicon Macs
+# Verified live on Apple M4 16 GB (llama.cpp b13806+): exact invoice OCR + table math, 89.9C peak, 0 swap growth.
 set -euo pipefail
 
 MODEL_DIR="${MODEL_DIR:-./models}"
@@ -20,8 +21,9 @@ exec llama-server \
   --mmproj "$MMPROJ" \
   --reasoning-effort low \
   -ngl 99 -fa on \
-  -ctk q4_0 -ctv q4_0 \
+  -ctk q8_0 -ctv q4_0 \
   -c "$CTX" -np 1 --no-reasoning-preserve \
+  -b 1024 -ub 256 \
   --jinja \
   --host "$HOST" --port "$PORT" \
   --alias "my-glimmer-1.5"

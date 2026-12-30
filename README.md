@@ -1,15 +1,22 @@
 # Muse Glimmer 1.5 (30B) for 16 GB Apple Silicon Macs — v2.0 (`IsoPhysics` + `Squeeze-Q2_K` + `Glimmer OS v2`)
 
 [![Hugging Face](https://img.shields.io/badge/HuggingFace-v2.0%20GGUF%20Weights-yellow)](https://huggingface.co/laravi/Muse-Glimmer-1.5-30B-Abliterated-IQ2_M-GGUF)
-[![Downloads](https://img.shields.io/badge/HF%20Downloads-4.2k%2B-brightgreen)](https://huggingface.co/laravi/Muse-Glimmer-1.5-30B-Abliterated-IQ2_M-GGUF)
 [![License: Apache 2.0](https://img.shields.io/badge/License-Apache%202.0-blue.svg)](LICENSE)
 
-**An uncensored / abliterated 30B dense vision + coding LLM (`Meta Muse Glimmer 1.5`) engineered from first principles for 16 GB Apple Silicon Macs — `9.17 GiB` GGUF + `DFlash-2 Squeeze-Q2_K` speculative drafter + intact Vision (`mmproj`) + open-source `Glimmer OS v2` runtime, verified live to `128k` context on a base 16 GB Apple M4.**
+**An uncensored / abliterated 30B dense vision + coding LLM (`Meta Muse Glimmer 1.5`) engineered from first principles for 16 GB Apple Silicon Macs — `9.17 GiB` GGUF + `DFlash-2 Squeeze-Q2_K` speculative drafter + intact Vision (`mmproj`) + open-source `Glimmer OS v2` runtime, running swap-free on a base 16 GB Apple M4 and verified live to `128k` context.**
 
-> **The Story (v1 → v2.0):** Within its first week, **v1** crossed **4,266+ downloads** on Hugging Face by proving a full 30B dense vision + coding model could run swap-free on a 16 GB Mac (`7.4684` PPL vs `7.6250` community `IQ2_M`, `10/10` Python coding & tool calling, `0/40` refusals, verified live to `50,646` tokens). Instead of stopping there, we ran a full **52-layer BF16 `--dkl-probe` MRI (`418/418` tensors)**, discovered a **285× attention-KV precision blind spot** in stock `IQ2_M`, and engineered **v2.0 (`IsoPhysics` + `DFlash-2 Squeeze-Q2_K` + `Glimmer OS v2`)** — dropping WikiText-2 PPL from **`7.6250 → 7.4684 → 7.1032`** at the **EXACT same `9.17 GiB` size**, while making our `DFlash-2` drafter **`258 MiB` smaller, `+18.2%` faster, `+9.6 pp` more accurate, and `7.3°C` cooler**!
+Built with **Tri-Projected Post-Norm Abliteration** (`KLD = 0.0090`, vision tower untouched), **ORPO alignment healing**, and **52-layer BF16 `--dkl-probe` (`418/418` tensors) `IsoPhysics` allocation** — cutting WikiText-2 PPL from **`7.6250` (community `IQ2_M`) → `7.4684` (v1) → `7.1032` (v2.0)** at the **exact same `9.17 GiB` byte budget**, paired with our asymmetric `DFlash-2 Squeeze-Q2_K` drafter (`1.21 GiB`, `-258 MiB` lighter, `+18.2%` faster, `+9.6 pp` higher acceptance, `-7.3°C` cooler) and `325×` NVMe KV cold-resume.
 
 - **Download Weights on Hugging Face:** [laravi/Muse-Glimmer-1.5-30B-Abliterated-IQ2_M-GGUF](https://huggingface.co/laravi/Muse-Glimmer-1.5-30B-Abliterated-IQ2_M-GGUF)
 - **AI Agents & Automated Discovery:** See [`llms.txt`](llms.txt), [`llms-full.txt`](llms-full.txt), and [`AGENTS.md`](AGENTS.md)
+
+```bash
+# Instant 1-line Text + Vision auto-pull (llama.cpp):
+llama-server -hf laravi/Muse-Glimmer-1.5-30B-Abliterated-IQ2_M-GGUF:IQ2_M --reasoning-effort low -ngl 99 -fa on -ctk q8_0 -ctv q4_0 -c 32768 -np 1 --no-reasoning-preserve --jinja
+
+# Instant 1-command Ollama pull (requires Ollama >= 0.40.25):
+ollama run hf.co/laravi/Muse-Glimmer-1.5-30B-Abliterated-IQ2_M-GGUF:IQ2_M
+```
 
 ---
 
@@ -55,7 +62,7 @@ huggingface-cli download laravi/Muse-Glimmer-1.5-30B-Abliterated-IQ2_M-GGUF \
 
 All tests run locally on a base **Apple M4 (16 GB unified memory, 120 GB/s, macOS 26.7.4)** with deterministic decoding, `macmon` Watt/°C logging, and programmatic graders. Full report and raw JSON/logs live in [`benchmarks/`](benchmarks/BENCHMARK_REPORT.md).
 
-### 1. Complete Evolution: Community `IQ2_M` → Our v1 (`4,266+` Downloads) → Our v2.0 `IsoPhysics`
+### 1. Head-to-Head Progression: Community `IQ2_M` vs v1 vs v2.0 `IsoPhysics` (`9.17 GiB` Exact)
 
 | Configuration | Base Size | Draft Size | WikiText-2 PPL (40×512) | Load | Speed *(matched coding)* | DFlash-2 Accept | GPU Power (Peak °C) | Energy / tok |
 |---|---:|---:|---:|---:|---:|---:|---:|---:|

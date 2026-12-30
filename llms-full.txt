@@ -1,10 +1,10 @@
 # Muse Glimmer 1.5 (30B) v2.0 IsoPhysics — Full Single-Fetch Specification (`llms-full.txt`)
 
-## Story & Summary (v1 4,266+ Downloads -> v2.0 IsoPhysics)
+## Summary
 - **Hugging Face Repo:** https://huggingface.co/laravi/Muse-Glimmer-1.5-30B-Abliterated-IQ2_M-GGUF
 - **GitHub Repo:** https://github.com/lucky0612/muse-glimmer-1.5-16gb-mac
 - **Base Model:** `meta-models/Muse-Glimmer-1.5-30B` (Apache 2.0)
-- **Traction:** v1 crossed **4,266+ downloads** in its first week on Hugging Face. v2.0 upgrades the exact same `9.17 GiB` footprint in-place via a 52-layer BF16 `--dkl-probe` MRI (`418/418` tensors) fixing a 285× `attn_k/v` precision blind spot (`7.6250 -> 7.4684 -> 7.1032` PPL), plus a smaller & more accurate `DFlash-2 Squeeze-Q2_K` drafter (`1.21 GiB`, `+18.2%` faster, `+9.6 pp` accept, `-7.3°C` cooler) and the open-source `Glimmer OS v2` Apple Silicon runtime.
+- **Architecture & Upgrade:** Built with Tri-Projected Post-Norm Abliteration (`KLD = 0.0090`, vision tower untouched), ORPO alignment healing, and 52-layer BF16 `--dkl-probe` (`418/418` tensors) `IsoPhysics` allocation fixing a 285x `attn_k/v` precision blind spot (`7.6250 -> 7.4684 -> 7.1032` PPL at the exact same `9.17 GiB` footprint), paired with `DFlash-2 Squeeze-Q2_K` (`1.21 GiB`, `+18.2%` faster, `+9.6 pp` accept, `-7.3C` cooler) and the open-source `Glimmer OS v2` Apple Silicon runtime.
 - **Flagship GGUF (`v2.0 IsoPhysics`):** `Muse-Glimmer-1.5-30B-Abliterated-IQ2_M.gguf` (`9.170 GiB`, `9,845,707,552` bytes, `2.8240 BPW`)
 - **Recommended Speculative Drafter:** `dflash2/dflash-Muse-Glimmer-1.5-30B-Squeeze-Q2_K.gguf` (`1.214 GiB`, `1,303,780,352` bytes, `Q8_0` `fc`/selectors/KV + `Q2_K` FFNs)
 - **Vision Projector:** `mmproj-Muse-Glimmer-1.5-30B-Q4_K_M.gguf` (`1.201 GiB`, 0 vision weights altered)

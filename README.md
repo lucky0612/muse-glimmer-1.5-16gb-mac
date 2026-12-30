@@ -5,7 +5,7 @@
 
 **An uncensored / abliterated 30B dense vision + coding LLM (`Meta Muse Glimmer 1.5`) engineered from first principles for 16 GB Apple Silicon Macs — `9.17 GiB` GGUF + `DFlash-2 Squeeze-Q2_K` speculative drafter + intact Vision (`mmproj`) + open-source `Glimmer OS v2` runtime, running swap-free on a base 16 GB Apple M4 and verified live to `128k` context.**
 
-Built with **Tri-Projected Post-Norm Abliteration** (`KLD = 0.0090`, vision tower untouched), **ORPO alignment healing**, and **52-layer BF16 `--dkl-probe` (`418/418` tensors) `IsoPhysics` allocation** — cutting WikiText-2 PPL from **`7.6250` (community `IQ2_M`) → `7.4684` (v1) → `7.1032` (v2.0)** at the **exact same `9.17 GiB` byte budget**, paired with our asymmetric `DFlash-2 Squeeze-Q2_K` drafter (`1.21 GiB`, `-258 MiB` lighter, `+18.2%` faster, `+9.6 pp` higher acceptance, `-7.3°C` cooler) and `325×` NVMe KV cold-resume.
+Built with **Tri-Projected Post-Norm Abliteration** (`KLD = 0.0090`, vision tower untouched), **ORPO alignment healing**, and **52-layer BF16 `--dkl-probe` (`418/418` tensors) `IsoPhysics` allocation** — cutting WikiText-2 PPL from **`7.6250` (community `IQ2_M`) → `7.4684` (v1) → `7.1032` (v2.0)** at the **exact same `9.17 GiB` byte budget**, hitting **`18.7 tok/s` coding (`24.9` peak) and `25.6–28.8 tok/s` on structured JSON & tool calls (`+0.0 MB` swap, `2.55s` load, `0.661 J/tok`)** with our asymmetric `DFlash-2 Squeeze-Q2_K` drafter (`1.21 GiB`, `-258 MiB` lighter) + native `f16` Metal FlashAttention + `325×` NVMe KV cold-resume.
 
 - **Download Weights on Hugging Face:** [laravi/Muse-Glimmer-1.5-30B-Abliterated-IQ2_M-GGUF](https://huggingface.co/laravi/Muse-Glimmer-1.5-30B-Abliterated-IQ2_M-GGUF)
 - **AI Agents & Automated Discovery:** See [`llms.txt`](llms.txt), [`llms-full.txt`](llms-full.txt), and [`AGENTS.md`](AGENTS.md)
@@ -31,11 +31,11 @@ huggingface-cli download laravi/Muse-Glimmer-1.5-30B-Abliterated-IQ2_M-GGUF \
   --local-dir ./models
 ```
 
-### 2. Launch v2.0 Turbo Mode (`128k` Context + `DFlash-2 Squeeze-Q2_K` + NVMe KV Cache)
+### 2. Launch v2.0 Peak Turbo Mode (`64k` Native `f16` KV + `DFlash-2 Squeeze-Q2_K`, `18.7–28.8 tok/s`)
 ```bash
 ./configs/start-turbo.sh
 ```
-*(Starts an OpenAI-compatible server on `http://127.0.0.1:8080/v1` with `llama.cpp b13806+`, `--spec-draft-n-max 7`, asymmetric `-ctk q8_0 -ctv q4_0 -ctkd f16 -ctvd f16`, stacked `draft-dflash2,ngram-mod,ngram-map-k4v`, and NVMe `--cache-disk` for `325×` faster cold-resume.)*
+*(Starts an OpenAI-compatible server on `http://127.0.0.1:8080/v1` with `llama.cpp b13806+`, pure `--spec-type draft-dflash2`, `--spec-draft-n-max 7`, native `-ctk f16 -ctv f16` up to `64k` (`~960 MB` KV, `+0.0 MB` swap!), `-b 2048 -ub 512`, and NVMe `--cache-disk` for `325×` faster cold-resume. Pass `CTX=131072 ./configs/start-turbo.sh` to auto-switch to `q8_0/q4_0` KV for full `128k` context!)*
 
 ### 3. Launch Vision Mode (Screenshots, OCR, Charts)
 ```bash
@@ -70,8 +70,13 @@ All tests run locally on a base **Apple M4 (16 GB unified memory, 120 GB/s, macO
 | Internal v1 Ablation (No ORPO) | `9.17 GiB` | `1.47 GiB` | `7.5841 ± 0.1983` | `3.53s` | — | — | — | — |
 | Our v1 Flagship (`IQ2_M` + Stock `Q4_0`) | `9.169 GiB` | `1.466 GiB` | `7.4684 ± 0.1894` | `10.74s` | `12.77 tok/s` | `39.4%` | `9.81 W` (`97.0°C`) | `0.768 J/tok` |
 | **v2.0 `IsoPhysics` + Stock `Q4_0`** | `9.170 GiB` | `1.466 GiB` | **`7.1032 ± 0.1785`** | `10.17s` | `14.35 tok/s` | `45.6%` | `9.70 W` (`91.8°C`) | `0.676 J/tok` |
-| **v2.0 `IsoPhysics` + `Squeeze-Q2_K` (Recommended)** | **`9.170 GiB`** | **`1.214 GiB`** | **`7.1032 ± 0.1785` (`-0.5218` vs Comm!)** | **`3.55s`** | **`15.10 tok/s` (`+18.2%`)** | **`49.0%` (`+9.6 pp`)** | **`10.21 W` (`89.7°C`, `-7.3°C`)** | **`0.676 J/tok` (`-12%`)** |
+| **v2.0 `IsoPhysics` + `Squeeze-Q2_K` (Native `f16` KV, Peak Turbo)** | **`9.170 GiB`** | **`1.214 GiB`** | **`7.1032 ± 0.1785` (`-0.5218` vs Comm!)** | **`2.55s`** | **`18.67 tok/s` coding (`24.88` pk) · `25.58–28.79 tok/s` JSON/tools!** | **`46.9%` coding · `71.4–83.8%` JSON/tools** | `16.9–17.6 W` (`95–97°C`) | **`0.661 J/tok`** *(burst)* |
+| **v2.0 `IsoPhysics` + `Squeeze-Q2_K` (`q8_0/q4_0` KV, Cool / 128k)** | `9.170 GiB` | `1.214 GiB` | `7.1032 ± 0.1785` | `3.55s` | `15.10 tok/s` *(w/ Chrome open)* | `49.0%` | **`10.21 W` (`89.7°C`)** | `0.676 J/tok` |
 | v2.0 + `Squeeze-Q2_K` + `AW-ExactLoRA` *(Optional)* | `9.170 GiB` | `1.214 GiB` | **`7.0981 ± 0.1780`** | `4.59s` | `14.21 tok/s` | `46.4%` | `10.81 W` (`96.7°C`) | `0.761 J/tok` |
+
+> **Apple M4 Metal Speed Discovery (`+42%` Faster — Raw `8.12 tok/s` → `18.67–28.79 tok/s` Peak!):**
+> 1. **Native `-ctk f16 -ctv f16` KV (`+42.3%` faster than `q8_0/q4_0` KV):** Unlocks Apple M4's fast native F16 Metal FlashAttention kernel and removes KV dequant noise (`+6.8 pp` higher DFlash accept) — costing only `~524 MB` at `32k` and `~960 MB` at `64k` (`+0.0 MB` swap!) because 39/52 layers are tiny 2048-token SWA!
+> 2. **Exact `8×8` Metal SIMD Tile Boundary (`n_max=7` vs `n_max=8`):** `n_max=7` verifies `1 + 7 = 8` tokens (1 exact Metal `8×8` tile → **`18.67–28.79 tok/s`**); `n_max=8` (`9` tokens) spills into a 2nd tile and immediately drops **`-39%` (`11.32 tok/s`)**! Raw undrafted M4 ceiling is `8.12 tok/s` (`2.218 J/tok`). Full sweep in [`benchmarks/results/clean_mac_peak_speed_results.json`](benchmarks/results/clean_mac_peak_speed_results.json).
 
 ### 2. Serious 6-Suite Real-World Stress Gauntlet (`benchmarks/results/v4_serious_stress_gauntlet.json`)
 Continuous 47-minute torture run on a base 16 GB M4 Mac mini (`macmon` 2,738 samples: **`8.66 W` avg GPU**, `93.1°C` peak, `2,955 RPM` max fan, **0 OOMs, 0 crashes**):
@@ -100,14 +105,15 @@ Inspecting the GGUF architecture reveals why Muse Glimmer 1.5 is uniquely suited
 
 ---
 
-## Hardware Compatibility
+## Hardware Compatibility (Measured on M4 16 GB · Bandwidth-Scaled Estimates Elsewhere)
 
-| Hardware Tier | Status | Notes |
-|---|---|---|
-| **Apple M4 (16 GB)** | **Verified** | `3.55s` warm load, `10.38 GiB` Turbo weights (`-258 MiB` vs v1), `15.1–22.6 tok/s` with `Squeeze-Q2_K`, `8.66 W` avg under stress, `128k` verified |
-| **Apple M1 / M2 / M3 (16 GB)** | **Recommended Minimum** *(Estimated)* | Fits in unified RAM with `0 MB` swap; scales with memory bandwidth (~9–14 tok/s) |
-| **Apple Silicon (24 GB+ / Pro / Max)** | **Ideal** | Can co-load `v2.0` + `Squeeze-Q2_K` + `mmproj` (`11.58 GiB` total weights) simultaneously with huge contexts |
-| **8 GB Macs** | **Can Work via SSD Swap (Not Recommended)** | Boots via `mmap` without crashing (without `DFlash-2`), but spills to SSD swap at `~0.5–2 tok/s` |
+| Hardware Tier | Memory Bandwidth | Status | Expected Speed (`v2.0` + `Squeeze-Q2_K`, `f16` KV, `n_max=7`) |
+|---|---:|---|---|
+| **Apple M4 (16 GB)** | `120 GB/s` | **Measured** | **`18.7 tok/s`** coding (`24.9` peak) · **`25.6–28.8 tok/s`** JSON & tool calls · `+0.0 MB` swap · `2.55s` load (`8.66 W` avg under 47-min stress) |
+| **Apple M1 / M2 / M3 (16 GB)** | `100 GB/s` | *Estimated* | **`~15–24 tok/s`** (`0 MB` swap; scales with `100 / 120 GB/s` bandwidth) |
+| **Apple M4 Pro (24 / 32 GB)** | `273 GB/s` | *Estimated* | **`~40–60+ tok/s`** (easily co-loads `128k` `f16` KV + `Squeeze-Q2_K` + `mmproj` Vision together) |
+| **Apple M3 / M4 Max (36 GB+)** | `400–546 GB/s` | *Estimated* | **`~60–95+ tok/s`** (effortless `128k` `f16` KV + `DFlash-2` + Vision simultaneously) |
+| **8 GB Macs (M1–M4)** | `100–120 GB/s` | *Can Work via SSD Swap (Not Recommended)* | **`~0.5–2 tok/s`** (boots via `mmap` without `DFlash-2`, spills to SSD swap) |
 
 ---
 

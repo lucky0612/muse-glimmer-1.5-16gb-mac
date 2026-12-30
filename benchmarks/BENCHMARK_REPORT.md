@@ -28,5 +28,18 @@ All evaluations were run locally on a base **Apple M4 Mac mini (16 GB unified me
 
 ---
 
-## 3. Glimmer OS v2 Live End-to-End Verification (`results/phase_d_e2e_results.json`)
+## 3. Clean-Mac Peak Speed & M4 Metal Tile Discovery (`results/clean_mac_peak_speed_results.json`)
+
+| Test (`v2.0 IsoPhysics` + `Squeeze-Q2_K`, `b13806`) | KV Cache | Draft Mode & `n_max` | Avg Speed | Peak Speed | DFlash Accept | Swap Δ | Energy / tok |
+|---|---|---|---:|---:|---:|---:|---:|
+| **`A`: Raw M4 Ceiling (No Drafting)** | `f16 / f16` | *None* | `8.12 tok/s` | `8.17 tok/s` | `0.0%` | `+0.0 MB` | `2.218 J/tok` |
+| **`Iso1`: Pure DFlash + `q8_0/q4_0` KV** | `q8_0 / q4_0` | Pure `dflash2`, `n_max=7` | `13.12 tok/s` | `16.16 tok/s` | `40.1%` | `+0.0 MB` | `0.854 J/tok` |
+| **`Iso3`: `n_max=8` Metal Tile Cliff** | `f16 / f16` | Pure `dflash2`, `n_max=8` | `11.32 tok/s` | `14.75 tok/s` | `43.4%` | `+0.0 MB` | `1.604 J/tok` |
+| **`C`: Peak Coding (`f16` KV, `n_max=7`)** | **`f16 / f16`** | **Pure `dflash2`, `n_max=7`** | **`18.67 tok/s`** | **`24.88 tok/s`** | **`46.9%`** | **`+0.0 MB`** | `0.944 J/tok` |
+| **`F`: Peak Bursts** *(Tool / JSON / Edit)* | **`f16 / f16`** | **Pure `dflash2`, `n_max=7`** | **`25.58 tok/s`** | **`28.79 tok/s`** | **`71.4%`** *(tool: `83.8%`)* | **`+0.0 MB`** | **`0.661 J/tok`** |
+| **`G`: Parallel `-np 4`** *(4 concurrent)* | `q8_0 / q4_0` | No draft (`-np 4`) | `15.42 agg tok/s` | `4.35 / slot` | — | `+0.0 MB` | — |
+
+---
+
+## 4. Glimmer OS v2 Live End-to-End Verification (`results/phase_d_e2e_results.json`)
 **6/6 Gates Passed:** Live `Project Glimmer OS v2.0` daemon, native Swift Apple `NaturalLanguage` / CoreML ANE 512-dim embedder (`0.0W` GPU), `1.68 ms` REST-AST index (`212` symbols), `Armil-VRSI` `Aritheia` immutable rollback gate, strict GBNF JSON lock + Draft-Rejection Difficulty Thermometer, and `8.06 ms / 0.0W` GPU compiled skill fast-path (`/swap_check`).

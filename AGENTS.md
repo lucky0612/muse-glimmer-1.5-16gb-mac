@@ -16,10 +16,10 @@ This file provides verified runtime flags and API contracts for coding agents (C
 Always include these exact flags when launching `llama-server` on 16 GB unified memory:
 - `-np 1`: Single slot avoids allocating 4x redundant KV caches and maximizes LCP prefix cache reuse (`85–99.8%` reuse across multi-turn agent loops).
 - `--no-reasoning-preserve`: Prevents old turns' reasoning chains from bloating context or busting KV prefix cache.
-- `-fa on -ctk q8_0 -ctv q4_0 -ctkd f16 -ctvd f16`: Asymmetric KV cache (`+10%` DFlash accept & `-32%` GPU Watts vs `q4_0/q4_0` draft).
-- `--spec-type draft-dflash2,ngram-mod,ngram-map-k4v --spec-draft-n-max 7 --spec-draft-p-min 0.0 --spec-draft-n-ubatch 128`: Stacks 0-VRAM n-gram + `DFlash-2 Squeeze-Q2_K` (`15.10 tok/s`, `49.0%` accept, `89.7°C`, `0.676 J/tok`).
-- `--cache-ram 512 --cache-disk ./kv_cache --cache-disk-max-size 4096 --cache-disk-min-tokens 512 --checkpoint-min-step 2048`: Caps RAM cache at 512 MiB (prevents macOS swap) and persists KV states to NVMe for `325×` cold-resume (`0.389s`).
-- `-b 1024 -ub 256 --jinja`: Smooth prefill thermals + mandatory OpenAI tool calling.
+- `-fa on -ctk f16 -ctv f16 -ctkd f16 -ctvd f16`: **Peak Turbo KV (`+42.3%` faster native Metal FlashAttention)** up to `64k` (`~960 MB` KV, `+0.0 MB` swap!). Use `-ctk q8_0 -ctv q4_0` if you need full `128k` on 16 GB RAM.
+- `--spec-type draft-dflash2 --spec-draft-n-max 7 --spec-draft-p-min 0.0 --spec-draft-n-ubatch 128`: Pure `DFlash-2 Squeeze-Q2_K` at the exact M4 `8×8` Metal SIMD tile boundary (`1 + 7 = 8` tokens → **`18.7 tok/s` coding, `24.9` peak, `25.6–28.8 tok/s` JSON/tools**, `+0.0 MB` swap; avoid `n_max >= 8` which drops `-39%`!).
+- `--cache-ram 512 --cache-disk ./kv_cache --cache-disk-max-size 4096 --cache-disk-min-tokens 512 --checkpoint-min-step 2048`: Caps RAM cache at 512 MiB and persists KV states to NVMe for `325×` cold-resume (`0.389s`).
+- `-b 2048 -ub 512 --jinja`: Fast prompt prefill + mandatory OpenAI tool calling.
 - `--no-mmproj` in Turbo Mode: Swap between `configs/start-turbo.sh` and `configs/start-vision.sh` on 16 GB Macs (`24 GB+` Macs can load both simultaneously).
 
 ## 3. Drop-In OpenCode Setup

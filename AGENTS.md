@@ -5,7 +5,7 @@ This file provides verified runtime flags and API contracts for coding agents (C
 ## 1. Local OpenAI-Compatible Server Contract
 - **Base URL:** `http://127.0.0.1:8080/v1` (or `http://127.0.0.1:8088/v1` via `glimmer_os/os_daemon.py` with automatic 0W CPU prefill compression)
 - **API Key:** any non-empty string (e.g., `local-glimmer`)
-- **Model Aliases:** `my-glimmer-1.5-text` (Track 1) · `my-glimmer-1.5-omni` (Track 2) · `my-glimmer-1.5` (OpenCode / v2.0 compat)
+- **Model Alias:** `my-glimmer-1.5` (unified across Track 1 Text-Only Sprint, Track 2 Live Omni, `thermospec.py`, and `configs/opencode.json` — switch tracks with zero client config edits!)
 - **Verified Capabilities (v3.0 Champion on 16 GB Apple M4):**
   - `tool_call: true` — verified **`8/8` first-try** autonomous multi-file debug loop (6 turns, parallel 3-file reads, `0` malformed tool calls, **`28.4–32.2 tok/s`** tool bursts; requires `--jinja`)
   - `hard_coding: 6/6 (100%)` at `20.4 tok/s` avg (`8/8 = 100%` across greedy + 3 sampled seeds on `mini_sql_engine` & `regex_backtrack_nfa`)

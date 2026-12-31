@@ -69,4 +69,4 @@ exec "$SERVER" \
   --checkpoint-min-step 2048 -b 2048 -ub 256 \
   --jinja \
   --host 127.0.0.1 --port "$PORT" \
-  --alias "my-glimmer-1.5-omni"
+  --alias "my-glimmer-1.5"

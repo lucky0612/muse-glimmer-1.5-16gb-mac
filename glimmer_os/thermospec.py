@@ -14,6 +14,7 @@ Runs on macOS E-cores (0% GPU overhead) alongside llama-server:
 import argparse
 import json
 import os
+import shutil
 import signal
 import subprocess
 import sys
@@ -22,16 +23,19 @@ import time
 import urllib.request
 from pathlib import Path
 
-BASE_DIR = Path(__file__).resolve().parent
-SERVER_BIN = BASE_DIR / "bin/llama-exp/llama-server"
-if not SERVER_BIN.exists():
-    SERVER_BIN = BASE_DIR / "bin/llama-b13844/llama-b13844/llama-server"
+BASE_DIR = Path(__file__).resolve().parent.parent
+_LOCAL_SRV = BASE_DIR / "bin/llama-exp/llama-server"
+SERVER_BIN = str(_LOCAL_SRV) if _LOCAL_SRV.exists() else (shutil.which("llama-server") or "llama-server")
 UI_PUBLIC_DIR = BASE_DIR / "bin/llama-exp/public"
 MACMON_BIN = BASE_DIR / "bin/macmon"
-DEFAULT_MODEL = BASE_DIR / "models/my-glimmer-1.5-v4-IsoPhysics-9.17G.gguf"
-DEFAULT_DRAFT = BASE_DIR / "models/dflash-Muse-Glimmer-1.5-30B-LowVRAM-L3.gguf"
+if not MACMON_BIN.exists():
+    MACMON_BIN = Path(shutil.which("macmon") or "macmon")
+DEFAULT_MODEL = BASE_DIR / "models/Muse-Glimmer-1.5-30B-Abliterated-IQ2_M.gguf"
+DEFAULT_DRAFT = BASE_DIR / "models/dflash2/dflash-Muse-Glimmer-1.5-30B-LowVRAM-L3.gguf"
+if not DEFAULT_DRAFT.exists() and (BASE_DIR / "models/dflash2/dflash-Muse-Glimmer-1.5-30B-Squeeze-Q2_K.gguf").exists():
+    DEFAULT_DRAFT = BASE_DIR / "models/dflash2/dflash-Muse-Glimmer-1.5-30B-Squeeze-Q2_K.gguf"
 DEFAULT_WSP_LORA = BASE_DIR / "models/loras/wsp_v4_multisurface_optimal.gguf"
-DEFAULT_MMPROJ = BASE_DIR / "models/mmproj-my-glimmer-1.5-Q4_K_M.gguf"
+DEFAULT_MMPROJ = BASE_DIR / "models/mmproj-Muse-Glimmer-1.5-30B-Q4_K_M.gguf"
 KV_CACHE_DIR = BASE_DIR / "kv_cache"
 
 
@@ -83,7 +87,7 @@ def main():
         "-b", "2048", "-ub", "256",
         "--jinja",
         "--host", "127.0.0.1", "--port", str(args.port),
-        "--alias", "my-glimmer-1.5-omni" if is_omni else "my-glimmer-1.5",
+        "--alias", "my-glimmer-1.5",
     ]
     if UI_PUBLIC_DIR.exists():
         cmd += ["--path", str(UI_PUBLIC_DIR)]

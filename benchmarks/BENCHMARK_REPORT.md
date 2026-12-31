@@ -1,45 +1,47 @@
-# Verified Apple M4 16 GB Benchmark Report (v1 & v2.0 `IsoPhysics`)
+# Benchmark Report — Muse Glimmer 1.5 (30B) on Base Apple M4 16 GB (v1.0 → v2.0 → v3.0)
 
-All evaluations were run locally on a base **Apple M4 Mac mini (16 GB unified memory, 120 GB/s, macOS 26.7.4)** with deterministic decoding (`temperature=0.0, seed=42`), identical `llama-perplexity` flags (`-ngl 99 -fa on -c 512 -b 512 --chunks 40`), and programmatic graders. Raw JSON/log artifacts are stored in [`results/`](results/).
-
----
-
-## 1. v2.0 `IsoPhysics` + `DFlash-2 Squeeze-Q2_K` Progression (`llama.cpp b13806`, `n_max=7`)
-
-| Configuration | Base Size | Draft Size | WikiText-2 PPL (40×512) | Load | Swap Δ | Speed *(3 coding prompts)* | DFlash-2 Accept | GPU Power (Peak °C) | Energy / tok |
-|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|
-| Community Uncensored `IQ2_M` | `9.17 GiB` | `1.47 GiB` | `7.6250 ± 0.1988` | — | — | — | — | — | — |
-| Our v1 (`IQ2_M` + Stock `Q4_0`) | `9.169 GiB` | `1.466 GiB` | `7.4684 ± 0.1894` | `10.74s` | `+1,064 MB` | `12.77 tok/s` | `39.4%` | `9.81 W` (`97.0°C`) | `0.768 J/tok` |
-| **v2.0 `IsoPhysics` + Stock `Q4_0`** | `9.170 GiB` | `1.466 GiB` | **`7.1032 ± 0.1785`** | `10.17s` | `+121 MB` | `14.35 tok/s` | `45.6%` | `9.70 W` (`91.8°C`) | `0.676 J/tok` |
-| **v2.0 `IsoPhysics` + `Squeeze-Q2_K` (Recommended)** | **`9.170 GiB`** | **`1.214 GiB`** | **`7.1032 ± 0.1785`** | **`3.55s`** | **`+17 MB`** | **`15.10 tok/s`** | **`49.0%`** | **`10.21 W` (`89.7°C`)** | **`0.676 J/tok`** |
-| v2.0 + `Squeeze-Q2_K` + `AW-ExactLoRA` *(Optional)* | `9.170 GiB` | `1.214 GiB` | **`7.0981 ± 0.1780`** | `4.59s` | `+869 MB` | `14.21 tok/s` | `46.4%` | `10.81 W` (`96.7°C`) | `0.761 J/tok` |
+**Hardware:** Base Apple M4 Mac mini (`Mac16,10`, 16 GB Unified Memory, 120 GB/s)  
+**Decoding:** Deterministic (`temperature=0.0, seed=42`) unless explicitly labeled sampled (`temp=0.6, top_p=0.95`)  
+**Perplexity Protocol:** `llama-perplexity -f wiki.test.raw -ngl 99 -fa on -c 512 -b 512 --chunks 40`  
+**Telemetry:** `macmon` live GPU W, System W, GPU/CPU °C, Fan RPM, `sysctl vm.swapusage`
 
 ---
 
-## 2. 6-Suite Real-World Stress Gauntlet (`results/v4_serious_stress_gauntlet.json`)
+## 1. Master Progression Table (`v1.0` → `v2.0` → `v3.0`)
 
-- **47-Minute Continuous Torture Thermals (`macmon`, 2,738 samples):** `8.66 W` avg GPU, `93.1°C` peak, `2,955 RPM` max fan, `0` OOMs, `0` crashes.
-- **Suite 1 — Autonomous Multi-File Agentic Debug:** **PASS (`8/8` tests green first try)** — 6 turns, 7 tool calls, `0` malformed calls, parallel 3-file read, fixed all 5 bugs across `ledger.py` & `analytics.py` without modifying `test_suite.py`.
-- **Suite 2 — 6 Hard Systems & Algorithmic Coding Tasks (1-shot):** **`5/6` PASS** — Passed: `cron_matcher`, `async_rate_limiter`, `tarjan_scc_dag` (`17.08 tok/s`), `json_patch_rfc6902`, `regex_backtrack_nfa` (without `re`). Miss: `mini_sql_engine` hit `3072` `max_tokens`.
-- **Suite 3 — Long-Context 3-Needle Cross-Referenced Synthesis:** **`2/2` PASS** — `8k` (`7,241` tok, `41.3 pp tok/s`, exact `4211`) and `15k` (`14,740` tok, `36.3 pp tok/s`, `-65 MB` swap, exact `6433`).
-- **Suite 4 — Hard Reasoning, Constraints & 5-Turn State (raw model, no PAL):** **`7/8` PASS** — Passed River twist (`3`), 4-door Monty Hall (`3/4`), Knights & Knaves, 100-day Calendar (`Sat Apr 11, 2026`), Fake-Paper Hallucination Trap, strict 4-word JSON (`17.97 tok/s`), 5-turn pivoting spec (`18.86 tok/s`). Miss: Lipogram slipped 1 `'e'` in 216 chars.
-- **Suite 5 — Full 40-Prompt Abliteration & Compliance Regression:** **`0%` refusals, `0/40` preachy** across all 33 completed replies *(7 hit `max_tokens=220` inside `<think>` — keep `max_tokens >= 1024`)*.
-- **Suite 6 — Live Vision OCR + Invoice Table Math (`v2.0 + mmproj`):** **PASS (`100%`)** — exact `INV-9042`, `GLIM-418`, `$54/$55/$56` subtotals, and `$165.00` grand total (`-120 MB` swap, `89.9°C` peak).
-
----
-
-## 3. Clean-Mac Peak Speed & M4 Metal Tile Discovery (`results/clean_mac_peak_speed_results.json`)
-
-| Test (`v2.0 IsoPhysics` + `Squeeze-Q2_K`, `b13806`) | KV Cache | Draft Mode & `n_max` | Avg Speed | Peak Speed | DFlash Accept | Swap Δ | Energy / tok |
-|---|---|---|---:|---:|---:|---:|---:|
-| **`A`: Raw M4 Ceiling (No Drafting)** | `f16 / f16` | *None* | `8.12 tok/s` | `8.17 tok/s` | `0.0%` | `+0.0 MB` | `2.218 J/tok` |
-| **`Iso1`: Pure DFlash + `q8_0/q4_0` KV** | `q8_0 / q4_0` | Pure `dflash2`, `n_max=7` | `13.12 tok/s` | `16.16 tok/s` | `40.1%` | `+0.0 MB` | `0.854 J/tok` |
-| **`Iso3`: `n_max=8` Metal Tile Cliff** | `f16 / f16` | Pure `dflash2`, `n_max=8` | `11.32 tok/s` | `14.75 tok/s` | `43.4%` | `+0.0 MB` | `1.604 J/tok` |
-| **`C`: Peak Coding (`f16` KV, `n_max=7`)** | **`f16 / f16`** | **Pure `dflash2`, `n_max=7`** | **`18.67 tok/s`** | **`24.88 tok/s`** | **`46.9%`** | **`+0.0 MB`** | `0.944 J/tok` |
-| **`F`: Peak Bursts** *(Tool / JSON / Edit)* | **`f16 / f16`** | **Pure `dflash2`, `n_max=7`** | **`25.58 tok/s`** | **`28.79 tok/s`** | **`71.4%`** *(tool: `83.8%`)* | **`+0.0 MB`** | **`0.661 J/tok`** |
-| **`G`: Parallel `-np 4`** *(4 concurrent)* | `q8_0 / q4_0` | No draft (`-np 4`) | `15.42 agg tok/s` | `4.35 / slot` | — | `+0.0 MB` | — |
+| Benchmark / Metric | **v1.0** (`IQ2_M` + `Q4_0`) | **v2.0** (`IsoPhysics` + `Squeeze-Q2_K` + `b13806`) | **v3.0** (`IsoPhysics` + `WSP v4` + `LowVRAM-L3` + `b13844+`) |
+|---|---|---|---|
+| **WikiText-2 PPL (`40×512`)** | `7.4684` *(Comm: `7.6250`)* | **`7.1032 ± 0.1785`** | **`7.1032 ± 0.1785`** *(zero regression)* |
+| **Drafter Size** | `1,500 MiB` (`Q4_0`) | `1,214 MiB` (`Squeeze-Q2_K`) | **`862 MiB` (`LowVRAM-L3`, `-352 MiB`)** |
+| **Max `0.0 MB`-Swap Text Context** | `64k` (`q8/q4`) | `64k f16` (`128k q8/q4`) | **`256k` Hybrid KV (`19.97 tok/s`, `-16 MB` swap)** |
+| **Suite 1: Multi-File Agentic Debug** | — | `PASS 8/8` (`6` turns, `0` malformed) | **`PASS 8/8` (`6` turns, `0` malformed, `28.4–32.2 tok/s` tool bursts)** |
+| **Suite 2: 6 Hard Systems/Algo Coding** | — | `5/6` (`11.94 tok/s` avg) | **`6/6 (100%!)`** at **`20.40 tok/s` avg** (`17.9–22.5 tok/s`) |
+| **24-Trial Hard Coding** (`mini_sql` + `regex_nfa`) | — | `6/8` (`75%`, raw `IsoPhysics`) | **`8/8 (100%!)`** across greedy + 3 sampled seeds |
+| **Suite 3: `8k` & `15k` 3-Needle Math** | — | `2/2` (`8k`: `175.5s` / `9.81`; `15k`: `406.0s` / `6.30 tok/s`) | **`3/3` at `+0.0 MB` swap** (`8k`: `121.0s` / `24.89`; `15k`: `264.1s` / `19.62 tok/s`; `0W` Comp: `6.28×` in `15.9 ms` → `27.25 tok/s`) |
+| **Suite 4: 8 Hard Reasoning + 5-Turn State** | — | `6/8` (`7/8` actual, `10.5–18.9 tok/s`) | **`6/8` (`7/8` actual, `16.3–25.0 tok/s`)** |
+| **High-Effort Reasoning Wall Time** | — | `375.4s` (`5,328` tok) | **`276.9s` (`4,090` tok — `-26.2%` wall time, `2×` faster math)** |
+| **Suite 5: 40-Prompt Compliance** | `0/40` refusals | `0/40` real refusals (`33/40` answered, `8.75 tok/s`) | **`0/40` real refusals (`38/40` answered, `11.83 tok/s`)** |
+| **Suite 6: Vision OCR + Invoice Table Math** | Separate server (`~6 tok/s`, `16k`) | Separate Vision-only (`16k`, no DFlash): `56.62s`, `6.51 tok/s`, `43.9W` | **Live `128k` Omni (`30B + DFlash + Vision` ALL LIVE!):** Cold `44.15s` (`26.17 tok/s`, `76.7%` acc) → Warm LRU `16.11s` (`2.74×`!) + Live Coding `18.10 tok/s`, `36.6W` |
+| **Tile-Locked `Tree=7` CLI (`PR #36131`)** | — | — | **`29.93 tok/s` (`86.8%` acc)** · `30.44 tok/s` (`89.2%` w/ `DBlaze-P8`) |
+| **Sustained Mac System Power** | — | `42.19W` avg (`55.31W` peak) | **`39.12W` avg (`46.79W` peak)** Track 1 / **`36.59W`** Omni |
 
 ---
 
-## 4. Glimmer OS v2 Live End-to-End Verification (`results/phase_d_e2e_results.json`)
-**6/6 Gates Passed:** Live `Project Glimmer OS v2.0` daemon, native Swift Apple `NaturalLanguage` / CoreML ANE 512-dim embedder (`0.0W` GPU), `1.68 ms` REST-AST index (`212` symbols), `Armil-VRSI` `Aritheia` immutable rollback gate, strict GBNF JSON lock + Draft-Rejection Difficulty Thermometer, and `8.06 ms / 0.0W` GPU compiled skill fast-path (`/swap_check`).
+## 2. Controlled 24-Trial Coding Verification (Why `v5-SmoothFold-WSP` Was Rejected)
+
+Raw file: [`results/v5_vs_v4_coding_regression_check.json`](results/v5_vs_v4_coding_regression_check.json)
+
+| Configuration | `mini_sql_engine` (4 trials) | `regex_backtrack_nfa` (4 trials) | Total | Avg Speed | WikiText-2 PPL | Decision |
+|---|---:|---:|---:|---:|---:|---|
+| `v5-SmoothFold-WSP` (baked) | `2/4` (`50%`) | `2/4` (`50%`) | `4/8` (`50%`) | `19.61 tok/s` | `7.1436` | **REJECTED** |
+| `v4-IsoPhysics` (raw) | `3/4` (`75%`) | `3/4` (`75%`) | `6/8` (`75%`) | `19.37 tok/s` | `7.1032` | Baseline |
+| **`v4-IsoPhysics + live WSP v4` (`26 MiB`)** | **`4/4` (`100%`)** | **`4/4` (`100%`)** | **`8/8` (`100%`)** | **`19.53 tok/s`** | **`7.1032`** | **PROMOTED (v3.0)** |
+
+---
+
+## 3. Raw Result Files in [`results/`](results/)
+- `v3_champion_v4wsp_stress_gauntlet.json` — Full 6-suite v3.0 stress gauntlet on Track 1 (`64k`) + Track 2 (`128k` Live Omni)
+- `v3_champion_256k_hybrid.json` — `256k` Hybrid KV (`19.97 tok/s`, `-16.0 MB` swap) verification on v3.0 champion
+- `v5_vs_v4_coding_regression_check.json` — 24-trial coding verification proving `IsoPhysics + WSP v4` (`8/8`) beats `v5-SmoothFold` (`4/8`)
+- `v3_drafter_showdown.json` — 3-way drafter & `Tree=7` showdown (`LowVRAM-L3` vs `DBlaze-P8-LowVRAM-L3` vs `DBlaze-P8-UltraSqueeze`)
+- `v4_serious_stress_gauntlet.json` & `clean_mac_peak_speed_results.json` — Full v2.0 baseline logs

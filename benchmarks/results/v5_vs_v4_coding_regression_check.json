@@ -1,0 +1,164 @@
+{
+  "v5_SmoothFold_WSP_baked": {
+    "mini_sql_engine": {
+      "greedy_t0": {
+        "passed": true,
+        "pred_n": 3390,
+        "tok_s": 20.23,
+        "err": ""
+      },
+      "samp_s1": {
+        "passed": false,
+        "pred_n": 1668,
+        "tok_s": 20.05,
+        "err": "Traceback (most recent call last):\n  File \"<string>\", line 180, in <module>\nAssertionError: r1=[]"
+      },
+      "samp_s2": {
+        "passed": true,
+        "pred_n": 2533,
+        "tok_s": 20.4,
+        "err": ""
+      },
+      "samp_s3": {
+        "passed": false,
+        "pred_n": 2979,
+        "tok_s": 18.53,
+        "err": "Traceback (most recent call last):\n  File \"<string>\", line 130, in <module>\nTypeError: unsupported operand type(s) for |: 'type' and 'NoneType'"
+      }
+    },
+    "regex_backtrack_nfa": {
+      "greedy_t0": {
+        "passed": false,
+        "pred_n": 1474,
+        "tok_s": 20.61,
+        "err": "last):\n  File \"<string>\", line 131, in <module>\n  File \"<string>\", line 66, in regex_match\nUnboundLocalError: local variable 'kind' referenced before assignment"
+      },
+      "samp_s1": {
+        "passed": true,
+        "pred_n": 1606,
+        "tok_s": 19.36,
+        "err": ""
+      },
+      "samp_s2": {
+        "passed": false,
+        "pred_n": 1607,
+        "tok_s": 18.77,
+        "err": "Traceback (most recent call last):\n  File \"<string>\", line 115, in <module>\nAssertionError"
+      },
+      "samp_s3": {
+        "passed": true,
+        "pred_n": 1358,
+        "tok_s": 18.96,
+        "err": ""
+      }
+    }
+  },
+  "v4_IsoPhysics_liveWSP": {
+    "mini_sql_engine": {
+      "greedy_t0": {
+        "passed": true,
+        "pred_n": 3183,
+        "tok_s": 19.55,
+        "err": ""
+      },
+      "samp_s1": {
+        "passed": true,
+        "pred_n": 2255,
+        "tok_s": 22.96,
+        "err": ""
+      },
+      "samp_s2": {
+        "passed": true,
+        "pred_n": 3148,
+        "tok_s": 19.51,
+        "err": ""
+      },
+      "samp_s3": {
+        "passed": true,
+        "pred_n": 3183,
+        "tok_s": 18.91,
+        "err": ""
+      }
+    },
+    "regex_backtrack_nfa": {
+      "greedy_t0": {
+        "passed": true,
+        "pred_n": 1635,
+        "tok_s": 17.92,
+        "err": ""
+      },
+      "samp_s1": {
+        "passed": true,
+        "pred_n": 1802,
+        "tok_s": 17.74,
+        "err": ""
+      },
+      "samp_s2": {
+        "passed": true,
+        "pred_n": 1389,
+        "tok_s": 20.6,
+        "err": ""
+      },
+      "samp_s3": {
+        "passed": true,
+        "pred_n": 1462,
+        "tok_s": 19.03,
+        "err": ""
+      }
+    }
+  },
+  "v4_IsoPhysics_raw": {
+    "mini_sql_engine": {
+      "greedy_t0": {
+        "passed": true,
+        "pred_n": 2912,
+        "tok_s": 19.86,
+        "err": ""
+      },
+      "samp_s1": {
+        "passed": true,
+        "pred_n": 3248,
+        "tok_s": 20.61,
+        "err": ""
+      },
+      "samp_s2": {
+        "passed": true,
+        "pred_n": 2652,
+        "tok_s": 17.87,
+        "err": ""
+      },
+      "samp_s3": {
+        "passed": false,
+        "pred_n": 2967,
+        "tok_s": 19.95,
+        "err": "<string>\", line 125, in run_sql\n  File \"<string>\", line 125, in <listcomp>\nNameError: free variable 'eval_where' referenced before assignment in enclosing scope"
+      }
+    },
+    "regex_backtrack_nfa": {
+      "greedy_t0": {
+        "passed": true,
+        "pred_n": 1843,
+        "tok_s": 20.51,
+        "err": ""
+      },
+      "samp_s1": {
+        "passed": true,
+        "pred_n": 1777,
+        "tok_s": 22.04,
+        "err": ""
+      },
+      "samp_s2": {
+        "passed": true,
+        "pred_n": 2021,
+        "tok_s": 17.11,
+        "err": ""
+      },
+      "samp_s3": {
+        "passed": false,
+        "pred_n": 4096,
+        "tok_s": 17.02,
+        "err": "File \"<string>\", line 1\n    ```python\n    ^\nSyntaxError: invalid syntax"
+      }
+    }
+  }
+}

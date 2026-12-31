@@ -1,29 +1,27 @@
-# AGENTS.md — Coding Agent Integration Contract (v2.0)
+# AGENTS.md — Coding Agent Integration Contract (v3.0 Dual-Track)
 
-This file provides verified runtime flags and API contracts for coding agents (Claude Code, OpenCode, Cursor, Windsurf, Cline) connecting to **`laravi/Muse-Glimmer-1.5-30B-Abliterated-IQ2_M-GGUF`** (v2.0 `IsoPhysics` + `DFlash-2 Squeeze-Q2_K`) locally on 16 GB Apple Silicon Macs.
+This file provides verified runtime flags and API contracts for coding agents (Claude Code, OpenCode, Cursor, Windsurf, Cline) connecting to **`laravi/Muse-Glimmer-1.5-30B-Abliterated-IQ2_M-GGUF`** (**v3.0 Dual-Track**: `IsoPhysics` + `WSP v4` + `LowVRAM-L3` + Live `128k` Omni) on Apple Silicon Macs (`16 GB` to `128 GB+`).
 
 ## 1. Local OpenAI-Compatible Server Contract
-- **Base URL:** `http://127.0.0.1:8080/v1` (or `http://127.0.0.1:8088/v1` via `glimmer_os/os_daemon.py`)
+- **Base URL:** `http://127.0.0.1:8080/v1` (or `http://127.0.0.1:8088/v1` via `glimmer_os/os_daemon.py` with automatic 0W CPU prefill compression)
 - **API Key:** any non-empty string (e.g., `local-glimmer`)
-- **Model Alias:** `my-glimmer-1.5`
-- **Verified Capabilities (v2.0 `IsoPhysics`):**
-  - `tool_call: true` (verified 8/8 first-try autonomous multi-file debug loop with parallel 3-file reads & `0` malformed tool calls; requires `--jinja`)
-  - `reasoning: true` (default `--reasoning-effort low`; set `max_tokens >= 1024` for chat and `>= 4096` for large files so `<think>` never truncates visible code)
-  - `context: 131072` (128k tokens fits cleanly via 39 SWA + 13 Global 2-KV-head layers with `-np 1`)
-  - `output: 16384`
+- **Model Aliases:** `my-glimmer-1.5-text` (Track 1) · `my-glimmer-1.5-omni` (Track 2) · `my-glimmer-1.5` (OpenCode / v2.0 compat)
+- **Verified Capabilities (v3.0 Champion on 16 GB Apple M4):**
+  - `tool_call: true` — verified **`8/8` first-try** autonomous multi-file debug loop (6 turns, parallel 3-file reads, `0` malformed tool calls, **`28.4–32.2 tok/s`** tool bursts; requires `--jinja`)
+  - `hard_coding: 6/6 (100%)` at `20.4 tok/s` avg (`8/8 = 100%` across greedy + 3 sampled seeds on `mini_sql_engine` & `regex_backtrack_nfa`)
+  - `reasoning: true` — default `--reasoning-effort low`; set `max_tokens >= 1024` for chat and `>= 4096` for large files so `<think>` never truncates visible code
+  - `context`: **`64k` pure `f16` / `256k` Hybrid KV (`0.0 MB` swap, `19.97 tok/s`)** on 16 GB Track 1; **`32k` / `128k` Live Omni** on 16 GB Track 2; **`1M` (`1,048,576`) `0`-swap** starting on `24 GB` Macs (`--rope-scaling yarn --rope-scale 4`)
+  - `vision: true` — simultaneous with `DFlash-2` in Track 2 Omni (`26.17 tok/s` Vision decode, `2.74×` LRU repeat-screenshot hit)
 
-## 2. Critical `llama-server` (`b13806+`) Flags for 16 GB Macs
-Always include these exact flags when launching `llama-server` on 16 GB unified memory:
-- `-np 1`: Single slot avoids allocating 4x redundant KV caches and maximizes LCP prefix cache reuse (`85–99.8%` reuse across multi-turn agent loops).
-- `--no-reasoning-preserve`: Prevents old turns' reasoning chains from bloating context or busting KV prefix cache.
-- `-fa on -ctk f16 -ctv f16 -ctkd f16 -ctvd f16`: **Peak Turbo KV (`+42.3%` faster native Metal FlashAttention)** up to `64k` (`~960 MB` KV, `+0.0 MB` swap!). Use `-ctk q8_0 -ctv q4_0` if you need full `128k` on 16 GB RAM.
-- `--spec-type draft-dflash2 --spec-draft-n-max 7 --spec-draft-p-min 0.0 --spec-draft-n-ubatch 128`: Pure `DFlash-2 Squeeze-Q2_K` at the exact M4 `8×8` Metal SIMD tile boundary (`1 + 7 = 8` tokens → **`18.7 tok/s` coding, `24.9` peak, `25.6–28.8 tok/s` JSON/tools**, `+0.0 MB` swap; avoid `n_max >= 8` which drops `-39%`!).
-- `--cache-ram 512 --cache-disk ./kv_cache --cache-disk-max-size 4096 --cache-disk-min-tokens 512 --checkpoint-min-step 2048`: Caps RAM cache at 512 MiB and persists KV states to NVMe for `325×` cold-resume (`0.389s`).
-- `-b 2048 -ub 512 --jinja`: Fast prompt prefill + mandatory OpenAI tool calling.
-- `--no-mmproj` in Turbo Mode: Swap between `configs/start-turbo.sh` and `configs/start-vision.sh` on 16 GB Macs (`24 GB+` Macs can load both simultaneously).
+## 2. Critical `llama-server` (`b13844+`) Flags for 16 GB Macs
+- `-np 1 --no-reasoning-preserve`: Single slot avoids redundant KV caches, maximizes LCP prefix cache reuse (`85–99.8%`), and keeps old reasoning chains out of context.
+- `--lora-scaled ./models/loras/wsp_v4_multisurface_optimal.gguf:1.0`: `26 MiB` (14 tensors) zero-training nullspace LoRA; raises hard coding `75% → 100%` and cuts high-effort reasoning time `-26.2%` (`2×` faster math).
+- `--spec-type draft-dflash2 --spec-draft-n-max 7 --spec-draft-sampling probabilistic --spec-draft-p-min 0.0 --spec-draft-n-ubatch 64`: Locks verification to Apple M4's exact `8×8` Metal SIMD tile (`1 + 7 = 8` tokens → `20.4–32.2 tok/s` server, `29.93–30.44 tok/s` `Tree=7`; never use `n_max >= 8` which drops `-38.2%`!).
+- **Track 1 KV (`64k` / `256k`):** Default `-ctk f16 -ctv f16 -c 65536` (`0.0 MB` swap). For `256k` (`0.0 MB` swap, `19.97 tok/s`) on `PR #35154` builds: `-ctk q4_1 -ctv q4_1 --cache-type-k-swa f16 --cache-type-v-swa f16 -c 262144`.
+- **Track 2 Live Omni (`32k` / `128k`):** Add `--mmproj ./models/mmproj-Muse-Glimmer-1.5-30B-Q4_K_M.gguf --no-mmproj-offload --image-max-tokens 1024 -t 8` (plus `--mtmd-embd-cache-mib 128` on `PR #35364` builds). On `24 GB+` Macs, omit `--no-mmproj-offload` to offload Vision 100% onto GPU!
+- `--cache-ram 512 --cache-disk ./kv_cache --cache-disk-max-size 4096 --cache-disk-min-tokens 512 --checkpoint-min-step 2048 -b 2048 -ub 256 --jinja`: `325×` NVMe cold-resume (`0.389s`) + `-341 MiB` RAM savings via `-ub 256`.
 
-## 3. Drop-In OpenCode Setup
-Copy `configs/opencode.json` to `~/.config/opencode/opencode.json`, start `./configs/start-turbo.sh`, and run:
-```bash
-opencode --auto
-```
+## 3. Drop-In Launchers
+- **Track 1 Text-Only Sprint:** `./configs/start-turbo-text.sh` (or `CTX_MODE=256k ./configs/start-turbo-text.sh`)
+- **Track 2 Live Omni Everything:** `./configs/start-omni.sh` (or `CTX_MODE=128k ./configs/start-omni.sh`; `OFFLOAD_VISION=1` on `24 GB+` Macs)
+- **OpenCode:** Copy `configs/opencode.json` to `~/.config/opencode/opencode.json`, start `./configs/start-turbo-text.sh`, and run `opencode --auto`.

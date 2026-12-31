@@ -23,11 +23,15 @@ import urllib.request
 from pathlib import Path
 
 BASE_DIR = Path(__file__).resolve().parent
-SERVER_BIN = BASE_DIR / "llama-server"
+SERVER_BIN = BASE_DIR / "bin/llama-exp/llama-server"
+if not SERVER_BIN.exists():
+    SERVER_BIN = BASE_DIR / "bin/llama-b13844/llama-b13844/llama-server"
+UI_PUBLIC_DIR = BASE_DIR / "bin/llama-exp/public"
 MACMON_BIN = BASE_DIR / "bin/macmon"
-DEFAULT_MODEL = BASE_DIR / "models/Muse-Glimmer-1.5-30B-Abliterated-IQ2_M.gguf"
-DEFAULT_DRAFT = BASE_DIR / "models/dflash2/dflash-Muse-Glimmer-1.5-30B-Squeeze-Q2_K.gguf"
-DEFAULT_MMPROJ = BASE_DIR / "models/mmproj-Muse-Glimmer-1.5-30B-Q4_K_M.gguf"
+DEFAULT_MODEL = BASE_DIR / "models/my-glimmer-1.5-v4-IsoPhysics-9.17G.gguf"
+DEFAULT_DRAFT = BASE_DIR / "models/dflash-Muse-Glimmer-1.5-30B-LowVRAM-L3.gguf"
+DEFAULT_WSP_LORA = BASE_DIR / "models/loras/wsp_v4_multisurface_optimal.gguf"
+DEFAULT_MMPROJ = BASE_DIR / "models/mmproj-my-glimmer-1.5-Q4_K_M.gguf"
 KV_CACHE_DIR = BASE_DIR / "kv_cache"
 
 
@@ -38,12 +42,12 @@ def dir_size_mb(path: Path) -> float:
 
 
 def main():
-    ap = argparse.ArgumentParser(description="ThermoSpec v0.1 — Glimmer OS Thermal-Aware Launcher")
-    ap.add_argument("--mode", choices=["turbo", "vision"], default="turbo")
+    ap = argparse.ArgumentParser(description="ThermoSpec v0.3 — Glimmer OS v3.0 Thermal-Aware Dual-Track Launcher")
+    ap.add_argument("--mode", choices=["turbo", "omni", "vision"], default="turbo")
     ap.add_argument("--model", default=str(DEFAULT_MODEL))
     ap.add_argument("--port", type=int, default=8080)
     ap.add_argument("--ctx", type=int, default=65536)
-    ap.add_argument("--max-temp", type=float, default=82.0, help="GPU °C warning threshold")
+    ap.add_argument("--max-temp", type=float, default=88.0, help="GPU °C warning threshold")
     ap.add_argument("--cvec", default="", help="Optional control vector spec, e.g. path.gguf:0.5")
     ap.add_argument("--cvec-range", default="14 44", help="Layer range for control vector")
     args = ap.parse_args()
@@ -52,15 +56,22 @@ def main():
     log_path = BASE_DIR / "harness/llama-server.log"
     log_path.parent.mkdir(parents=True, exist_ok=True)
 
-    eff_ctx = args.ctx if args.mode == "turbo" else min(args.ctx, 32768)
-    # Use native F16 Metal FlashAttention (+42% faster, 18.7-28.8 tok/s!) up to 64k (~960 MB KV); fall back to q8_0/q4_0 at 128k
-    ctk, ctv = ("f16", "f16") if eff_ctx <= 65536 else ("q8_0", "q4_0")
+    is_omni = args.mode in ("omni", "vision")
+    eff_ctx = min(args.ctx, 131072) if is_omni else args.ctx
+    use_hybrid = (eff_ctx > 32768) if is_omni else (eff_ctx > 65536)
+    ctk, ctv = ("q4_1", "q4_1") if use_hybrid else ("f16", "f16")
     cmd = [
         str(SERVER_BIN),
         "-m", args.model,
+        "-md", str(DEFAULT_DRAFT),
+        "--spec-type", "draft-dflash2",
+        "--spec-draft-n-max", "7",
+        "--spec-draft-sampling", "probabilistic",
+        "--spec-draft-p-min", "0.0",
+        "--spec-draft-n-ubatch", "64",
         "--reasoning-effort", "low",
-        "-ngl", "99", "-fa", "on",
-        "-ctk", ctk, "-ctv", ctv,
+        "-ngl", "99", "-ngld", "99", "-fa", "on",
+        "-ctk", ctk, "-ctv", ctv, "-ctkd", "f16", "-ctvd", "f16",
         "-c", str(eff_ctx),
         "-np", "1",
         "--no-reasoning-preserve",
@@ -69,25 +80,28 @@ def main():
         "--cache-disk-max-size", "4096",
         "--cache-disk-min-tokens", "512",
         "--checkpoint-min-step", "2048",
-        "-b", "2048", "-ub", "512",
+        "-b", "2048", "-ub", "256",
         "--jinja",
         "--host", "127.0.0.1", "--port", str(args.port),
-        "--alias", "my-glimmer-1.5",
+        "--alias", "my-glimmer-1.5-omni" if is_omni else "my-glimmer-1.5",
     ]
+    if UI_PUBLIC_DIR.exists():
+        cmd += ["--path", str(UI_PUBLIC_DIR)]
+    if DEFAULT_WSP_LORA.exists():
+        cmd += ["--lora-scaled", f"{DEFAULT_WSP_LORA}:1.0"]
+    if use_hybrid:
+        cmd += ["--cache-type-k-swa", "f16", "--cache-type-v-swa", "f16"]
 
-    if args.mode == "turbo":
+    if is_omni:
         cmd += [
-            "-md", str(DEFAULT_DRAFT),
-            "--spec-type", "draft-dflash2",
-            "--spec-draft-n-max", "7",
-            "--spec-draft-p-min", "0.0",
-            "--spec-draft-n-ubatch", "128",
-            "--no-mmproj",
-            "-ngld", "99",
-            "-ctkd", "f16", "-ctvd", "f16",
+            "--mmproj", str(DEFAULT_MMPROJ),
+            "--no-mmproj-offload",
+            "--mtmd-embd-cache-mib", "128",
+            "--image-max-tokens", "1024",
+            "-t", "8",
         ]
     else:
-        cmd += ["--mmproj", str(DEFAULT_MMPROJ)]
+        cmd += ["--no-mmproj"]
 
     if args.cvec:
         lo, hi = args.cvec_range.split()

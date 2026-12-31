@@ -1,0 +1,59 @@
+{
+  "label": "v3_champion_v4WSP_LowVRAM-L3_256k",
+  "model": "my-glimmer-1.5-v4-IsoPhysics-9.17G.gguf",
+  "draft": "dflash-Muse-Glimmer-1.5-30B-LowVRAM-L3.gguf",
+  "draft_mib": 861.6,
+  "lora": "wsp_v4_multisurface_optimal.gguf",
+  "ctx_mode": "256k",
+  "boot_s": 2.55,
+  "agg_tok_s": 19.97,
+  "agg_accept_pct": 54.2,
+  "rss_mib": 11443.7,
+  "swap_delta_mb": -16.0,
+  "j_per_tok": 0.839,
+  "telemetry": {
+    "samples": 100,
+    "gpu_w_avg": 16.76,
+    "gpu_w_peak": 20.16,
+    "sys_w_avg": 39.08,
+    "sys_w_peak": 47.51,
+    "gpu_temp_peak_c": 100.3,
+    "cpu_temp_peak_c": 87.5,
+    "fan_peak_rpm": 2488,
+    "mem_pressure_peak_pct": 87.0
+  },
+  "runs": {
+    "coding_dijkstra": {
+      "wall_s": 28.96,
+      "pred_n": 512,
+      "tok_s": 18.18,
+      "draft_n": 836,
+      "draft_acc": 391,
+      "accept_pct": 46.8
+    },
+    "json_tools": {
+      "wall_s": 23.77,
+      "pred_n": 512,
+      "tok_s": 22.85,
+      "draft_n": 648,
+      "draft_acc": 418,
+      "accept_pct": 64.5
+    },
+    "code_edit_refactor": {
+      "wall_s": 26.58,
+      "pred_n": 427,
+      "tok_s": 17.29,
+      "draft_n": 707,
+      "draft_acc": 325,
+      "accept_pct": 46.0
+    },
+    "math_reasoning": {
+      "wall_s": 14.97,
+      "pred_n": 324,
+      "tok_s": 23.83,
+      "draft_n": 392,
+      "draft_acc": 267,
+      "accept_pct": 68.1
+    }
+  }
+}

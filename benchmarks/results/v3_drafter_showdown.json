@@ -1,0 +1,324 @@
+{
+  "server_runs": [
+    {
+      "label": "v4_liveWSP_LowVRAM-L3_64k",
+      "model": "my-glimmer-1.5-v4-IsoPhysics-9.17G.gguf",
+      "draft": "dflash-Muse-Glimmer-1.5-30B-LowVRAM-L3.gguf",
+      "draft_mib": 861.6,
+      "lora": "wsp_v4_multisurface_optimal.gguf",
+      "ctx_mode": "64k",
+      "boot_s": 9.16,
+      "agg_tok_s": 20.67,
+      "agg_accept_pct": 55.4,
+      "rss_mib": 10445.4,
+      "swap_delta_mb": 18.3,
+      "j_per_tok": 0.774,
+      "telemetry": {
+        "samples": 98,
+        "gpu_w_avg": 15.99,
+        "gpu_w_peak": 20.21,
+        "sys_w_avg": 37.93,
+        "sys_w_peak": 47.13,
+        "gpu_temp_peak_c": 99.6,
+        "cpu_temp_peak_c": 87.2,
+        "fan_peak_rpm": 1882,
+        "mem_pressure_peak_pct": 91.0
+      },
+      "runs": {
+        "coding_dijkstra": {
+          "wall_s": 26.75,
+          "pred_n": 512,
+          "tok_s": 19.73,
+          "draft_n": 791,
+          "draft_acc": 398,
+          "accept_pct": 50.3
+        },
+        "json_tools": {
+          "wall_s": 23.06,
+          "pred_n": 512,
+          "tok_s": 23.56,
+          "draft_n": 632,
+          "draft_acc": 420,
+          "accept_pct": 66.5
+        },
+        "code_edit_refactor": {
+          "wall_s": 16.74,
+          "pred_n": 233,
+          "tok_s": 15.7,
+          "draft_n": 434,
+          "draft_acc": 170,
+          "accept_pct": 39.2
+        },
+        "math_reasoning": {
+          "wall_s": 18.66,
+          "pred_n": 392,
+          "tok_s": 22.7,
+          "draft_n": 504,
+          "draft_acc": 319,
+          "accept_pct": 63.3
+        }
+      }
+    },
+    {
+      "label": "v5_LowVRAM-L3_64k",
+      "model": "my-glimmer-1.5-v5-SmoothFold-WSP-9.17G.gguf",
+      "draft": "dflash-Muse-Glimmer-1.5-30B-LowVRAM-L3.gguf",
+      "draft_mib": 861.6,
+      "lora": null,
+      "ctx_mode": "64k",
+      "boot_s": 7.65,
+      "agg_tok_s": 22.32,
+      "agg_accept_pct": 60.4,
+      "rss_mib": 10789.1,
+      "swap_delta_mb": -8.0,
+      "j_per_tok": 0.712,
+      "telemetry": {
+        "samples": 90,
+        "gpu_w_avg": 15.9,
+        "gpu_w_peak": 20.26,
+        "sys_w_avg": 37.69,
+        "sys_w_peak": 47.05,
+        "gpu_temp_peak_c": 98.2,
+        "cpu_temp_peak_c": 85.2,
+        "fan_peak_rpm": 2211,
+        "mem_pressure_peak_pct": 91.0
+      },
+      "runs": {
+        "coding_dijkstra": {
+          "wall_s": 25.77,
+          "pred_n": 512,
+          "tok_s": 20.5,
+          "draft_n": 752,
+          "draft_acc": 403,
+          "accept_pct": 53.6
+        },
+        "json_tools": {
+          "wall_s": 19.63,
+          "pred_n": 512,
+          "tok_s": 28.02,
+          "draft_n": 539,
+          "draft_acc": 433,
+          "accept_pct": 80.3
+        },
+        "code_edit_refactor": {
+          "wall_s": 16.25,
+          "pred_n": 266,
+          "tok_s": 18.52,
+          "draft_n": 427,
+          "draft_acc": 205,
+          "accept_pct": 48.0
+        },
+        "math_reasoning": {
+          "wall_s": 17.17,
+          "pred_n": 348,
+          "tok_s": 22.04,
+          "draft_n": 469,
+          "draft_acc": 280,
+          "accept_pct": 59.7
+        }
+      }
+    },
+    {
+      "label": "v5_DBlaze-P8-LowVRAM-L3_64k",
+      "model": "my-glimmer-1.5-v5-SmoothFold-WSP-9.17G.gguf",
+      "draft": "dflash-Muse-Glimmer-1.5-30B-DBlaze-P8-LowVRAM-L3.gguf",
+      "draft_mib": 862.0,
+      "lora": null,
+      "ctx_mode": "64k",
+      "boot_s": 2.54,
+      "agg_tok_s": 21.83,
+      "agg_accept_pct": 59.0,
+      "rss_mib": 10846.8,
+      "swap_delta_mb": 0.0,
+      "j_per_tok": 0.77,
+      "telemetry": {
+        "samples": 87,
+        "gpu_w_avg": 16.81,
+        "gpu_w_peak": 20.04,
+        "sys_w_avg": 39.42,
+        "sys_w_peak": 46.69,
+        "gpu_temp_peak_c": 98.1,
+        "cpu_temp_peak_c": 85.7,
+        "fan_peak_rpm": 2316,
+        "mem_pressure_peak_pct": 90.0
+      },
+      "runs": {
+        "coding_dijkstra": {
+          "wall_s": 27.24,
+          "pred_n": 512,
+          "tok_s": 19.36,
+          "draft_n": 794,
+          "draft_acc": 397,
+          "accept_pct": 50.0
+        },
+        "json_tools": {
+          "wall_s": 19.52,
+          "pred_n": 512,
+          "tok_s": 28.2,
+          "draft_n": 533,
+          "draft_acc": 434,
+          "accept_pct": 81.4
+        },
+        "code_edit_refactor": {
+          "wall_s": 16.52,
+          "pred_n": 266,
+          "tok_s": 18.2,
+          "draft_n": 434,
+          "draft_acc": 204,
+          "accept_pct": 47.0
+        },
+        "math_reasoning": {
+          "wall_s": 17.18,
+          "pred_n": 348,
+          "tok_s": 22.02,
+          "draft_n": 469,
+          "draft_acc": 280,
+          "accept_pct": 59.7
+        }
+      }
+    },
+    {
+      "label": "v5_DBlaze-P8-UltraSqueeze_64k",
+      "model": "my-glimmer-1.5-v5-SmoothFold-WSP-9.17G.gguf",
+      "draft": "dflash-Muse-Glimmer-1.5-30B-DBlaze-P8-UltraSqueeze.gguf",
+      "draft_mib": 1321.0,
+      "lora": null,
+      "ctx_mode": "64k",
+      "boot_s": 3.06,
+      "agg_tok_s": 21.98,
+      "agg_accept_pct": 60.6,
+      "rss_mib": 11252.3,
+      "swap_delta_mb": 214.3,
+      "j_per_tok": 0.751,
+      "telemetry": {
+        "samples": 87,
+        "gpu_w_avg": 16.51,
+        "gpu_w_peak": 19.79,
+        "sys_w_avg": 39.28,
+        "sys_w_peak": 46.43,
+        "gpu_temp_peak_c": 97.9,
+        "cpu_temp_peak_c": 87.1,
+        "fan_peak_rpm": 2215,
+        "mem_pressure_peak_pct": 93.0
+      },
+      "runs": {
+        "coding_dijkstra": {
+          "wall_s": 26.83,
+          "pred_n": 512,
+          "tok_s": 19.67,
+          "draft_n": 773,
+          "draft_acc": 400,
+          "accept_pct": 51.7
+        },
+        "json_tools": {
+          "wall_s": 20.03,
+          "pred_n": 512,
+          "tok_s": 27.43,
+          "draft_n": 540,
+          "draft_acc": 433,
+          "accept_pct": 80.2
+        },
+        "code_edit_refactor": {
+          "wall_s": 15.78,
+          "pred_n": 266,
+          "tok_s": 19.15,
+          "draft_n": 406,
+          "draft_acc": 207,
+          "accept_pct": 51.0
+        },
+        "math_reasoning": {
+          "wall_s": 17.31,
+          "pred_n": 348,
+          "tok_s": 21.85,
+          "draft_n": 462,
+          "draft_acc": 281,
+          "accept_pct": 60.8
+        }
+      }
+    },
+    {
+      "label": "v5_WINNER_256k_hybrid",
+      "model": "my-glimmer-1.5-v5-SmoothFold-WSP-9.17G.gguf",
+      "draft": "dflash-Muse-Glimmer-1.5-30B-LowVRAM-L3.gguf",
+      "draft_mib": 861.6,
+      "lora": null,
+      "ctx_mode": "256k",
+      "boot_s": 2.54,
+      "agg_tok_s": 21.53,
+      "agg_accept_pct": 58.5,
+      "rss_mib": 11046.9,
+      "swap_delta_mb": 64.8,
+      "j_per_tok": 0.775,
+      "telemetry": {
+        "samples": 94,
+        "gpu_w_avg": 16.69,
+        "gpu_w_peak": 20.07,
+        "sys_w_avg": 39.58,
+        "sys_w_peak": 50.4,
+        "gpu_temp_peak_c": 98.6,
+        "cpu_temp_peak_c": 85.8,
+        "fan_peak_rpm": 2733,
+        "mem_pressure_peak_pct": 93.0
+      },
+      "runs": {
+        "coding_dijkstra": {
+          "wall_s": 24.96,
+          "pred_n": 468,
+          "tok_s": 19.37,
+          "draft_n": 721,
+          "draft_acc": 364,
+          "accept_pct": 50.5
+        },
+        "json_tools": {
+          "wall_s": 19.83,
+          "pred_n": 512,
+          "tok_s": 27.88,
+          "draft_n": 533,
+          "draft_acc": 433,
+          "accept_pct": 81.2
+        },
+        "code_edit_refactor": {
+          "wall_s": 26.91,
+          "pred_n": 452,
+          "tok_s": 18.09,
+          "draft_n": 735,
+          "draft_acc": 346,
+          "accept_pct": 47.1
+        },
+        "math_reasoning": {
+          "wall_s": 16.3,
+          "pred_n": 343,
+          "tok_s": 22.98,
+          "draft_n": 441,
+          "draft_acc": 279,
+          "accept_pct": 63.3
+        }
+      }
+    }
+  ],
+  "tree7_runs": [
+    {
+      "label": "v5_LowVRAM-L3",
+      "tree7_tok_s": 29.283,
+      "tree7_accept_pct": 82.02
+    },
+    {
+      "label": "v5_DBlaze-P8-LowVRAM-L3",
+      "tree7_tok_s": 29.815,
+      "tree7_accept_pct": 83.709
+    },
+    {
+      "label": "v5_DBlaze-P8-UltraSqueeze",
+      "tree7_tok_s": 29.916,
+      "tree7_accept_pct": 86.598
+    }
+  ],
+  "winner": {
+    "draft_name": "dflash-Muse-Glimmer-1.5-30B-LowVRAM-L3.gguf",
+    "agg_tok_s_64k": 22.32,
+    "coding_tok_s_64k": 20.5,
+    "json_tok_s_64k": 28.02,
+    "agg_accept_pct": 60.4,
+    "draft_mib": 861.6
+  }
+}

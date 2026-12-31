@@ -27,12 +27,13 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 import deep_solver as ds
 from aritheia_gate import AritheiaVerifier
 from memory_os import DEFAULT_DB, GlimmerMemoryOS
+from prefill_compressor import compress_prompt
 from rest_ast_index import RestAstIndex
 from sleep_daemon import run_sleep_consolidation
 from tri_engine import M4TriEngineRouter
 
 UPSTREAM_URL = "http://127.0.0.1:8080"
-WORKSPACE_ROOT = Path(".")
+WORKSPACE_ROOT = Path(__file__).resolve().parent.parent
 mem = GlimmerMemoryOS(DEFAULT_DB)
 router = M4TriEngineRouter(mem)
 aritheia = AritheiaVerifier(DEFAULT_DB)
@@ -49,7 +50,7 @@ if _swap_skill.exists():
         "assert isinstance(swap_used_mb(), float)",
     )
 
-app = FastAPI(title="Project Glimmer OS v2 Daemon", version="0.2.0")
+app = FastAPI(title="Project Glimmer OS v3 Daemon", version="0.3.0")
 
 
 def assess_draft_thermometer(timings: dict) -> dict:
@@ -119,8 +120,8 @@ async def status():
     skills_n = mem.conn.execute("SELECT COUNT(*) FROM compiled_skills WHERE test_passed = 1").fetchone()[0]
     eps_n = mem.conn.execute("SELECT COUNT(*) FROM episodes").fetchone()[0]
     return {
-        "os": "Project Glimmer OS v2.0",
-        "champion_stack": "v4-IsoPhysics-9.17G (7.1032 PPL) + DFlash-2 Squeeze-Q2_K (15.10 tok/s, 89.7C) + llama-b13806 n_max=7",
+        "os": "Project Glimmer OS v3.0",
+        "champion_stack": "v4-IsoPhysics-9.17G (7.1032 PPL) + WSP v4 LoRA (26 MiB, 8/8 100% hard coding) + LowVRAM-L3 (862 MiB, 20.7-29.9 tok/s) + bin/llama-exp (Metal 4 Split-K + Hybrid KV + LRU Vision Cache)",
         "upstream": UPSTREAM_URL,
         "upstream_ready": upstream_ok,
         "ane_embedder_ready": bool(router.ane_bin),
@@ -176,10 +177,11 @@ async def chat_completions(request: Request):
                     "glimmer_meta": skill_hit,
                 }
 
-    # 2. KV-Cache-Safe ACE Playbook + HippoRAG-2 Memory Injection + Optional Strict JSON Grammar Lock
+    # 2. KV-Cache-Safe ACE Playbook + HippoRAG-2 Memory Injection + Optional Strict JSON Grammar Lock + 0W Prefill Compression
     use_mem = not bool(body.pop("glimmer_no_memory", False))
     auto_escalate = bool(body.pop("glimmer_auto_escalate", False))
     strict_json = bool(body.pop("glimmer_strict_json", False))
+    compress_prefill = body.pop("glimmer_compress_prefill", "auto")
     body.pop("glimmer_bypass_skills", None)
     if strict_json and "response_format" not in body:
         body["response_format"] = {"type": "json_object"}
@@ -188,6 +190,21 @@ async def chat_completions(request: Request):
         body["messages"] = messages
     else:
         mem_meta = {}
+
+    if compress_prefill:
+        min_chars = 2000 if compress_prefill is True else 12000
+        for m in reversed(body.get("messages") or []):
+            if m.get("role") == "user" and isinstance(m.get("content"), str) and len(m["content"]) >= min_chars:
+                cr = compress_prompt(m["content"], min_chars=min_chars)
+                if cr.ratio >= 1.15:
+                    m["content"] = cr.text
+                    mem_meta["prefill_compression"] = {
+                        "mode": cr.mode,
+                        "orig_chars": cr.orig_chars,
+                        "comp_chars": cr.comp_chars,
+                        "ratio": cr.ratio,
+                    }
+                break
 
     # 3. Proxy to upstream ThermoSpec llama-server (streaming or non-streaming)
     if stream:

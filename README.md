@@ -34,24 +34,16 @@ Every milestone stays permanently downloadable via pinned Hugging Face revisions
 
 ## Quickstart — Dual-Track v3.0 Architecture (16 GB to 128 GB+ Macs)
 
-### 1. Download the v3.0 Stack Once (`10.04 GiB` Text / `11.24 GiB` Omni)
+### 1. Download the Complete v3.0 Package in 1 Command (`10.04 GiB` Text / `11.24 GiB` Omni — All Hosted in One Repo!)
 ```bash
-# Core IsoPhysics 30B Brain + Vision mmproj
 huggingface-cli download laravi/Muse-Glimmer-1.5-30B-Abliterated-IQ2_M-GGUF \
   Muse-Glimmer-1.5-30B-Abliterated-IQ2_M.gguf \
+  dflash2/dflash-Muse-Glimmer-1.5-30B-LowVRAM-L3.gguf \
+  loras/wsp_v4_multisurface_optimal.gguf \
   mmproj-Muse-Glimmer-1.5-30B-Q4_K_M.gguf \
   --local-dir ./models
-
-# Recommended v3.0 Compact Drafter (ARRANCORE LowVRAM-L3, 862 MiB, Apache 2.0)
-huggingface-cli download ARRANCORE/DFlash2-Muse-Glimmer-1.5-30B-LowVRAM \
-  dflash-Muse-Glimmer-1.5-30B-LowVRAM-L3.gguf \
-  --local-dir ./models
-
-# Recommended v3.0 Reasoning Steering LoRA (jstarks WSP v4, 26 MiB, Apache 2.0)
-huggingface-cli download jstarks/Muse-Glimmer-1.5-30B-Weight-Space-Programming \
-  wsp_v4_multisurface_optimal.gguf \
-  --local-dir ./models/loras
 ```
+*(All-in-one single-repo download — includes `IsoPhysics` `9.17 GiB`, `LowVRAM-L3` `862 MiB` [credit: ARRANCORE, Apache 2.0], `WSP v4` `26 MiB` [credit: jstarks, Apache 2.0], and `mmproj` `1.20 GiB`. Want Text-Only without Vision? Just omit the `mmproj` line!)*
 
 ### 2. Choose Your Track
 | Track | Script | Default Context | Extended Context | Best For |

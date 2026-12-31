@@ -22,7 +22,7 @@ ollama run hf.co/laravi/Muse-Glimmer-1.5-30B-Abliterated-IQ2_M-GGUF:IQ2_M
 
 # v3.0 Track 1 — Text-Only Sprint (64k pure f16, 0.0 MB swap; add PR #35154 hybrid flags for 256k 0-swap):
 llama-server -m ./models/Muse-Glimmer-1.5-30B-Abliterated-IQ2_M.gguf \
-  -md ./models/dflash-Muse-Glimmer-1.5-30B-LowVRAM-L3.gguf \
+  -md ./models/dflash2/dflash-Muse-Glimmer-1.5-30B-LowVRAM-L3.gguf \
   --lora-scaled ./models/loras/wsp_v4_multisurface_optimal.gguf:1.0 \
   --spec-type draft-dflash2 --spec-draft-n-max 7 --spec-draft-sampling probabilistic --spec-draft-p-min 0.0 --spec-draft-n-ubatch 64 \
   --reasoning-effort low --no-mmproj -ngl 99 -ngld 99 -fa on \
@@ -32,7 +32,7 @@ llama-server -m ./models/Muse-Glimmer-1.5-30B-Abliterated-IQ2_M.gguf \
 
 # v3.0 Track 2 — Live Omni (30B + DFlash-2 + Vision ALL LIVE on 16 GB Mac via --no-mmproj-offload -t 8):
 llama-server -m ./models/Muse-Glimmer-1.5-30B-Abliterated-IQ2_M.gguf \
-  -md ./models/dflash-Muse-Glimmer-1.5-30B-LowVRAM-L3.gguf \
+  -md ./models/dflash2/dflash-Muse-Glimmer-1.5-30B-LowVRAM-L3.gguf \
   --mmproj ./models/mmproj-Muse-Glimmer-1.5-30B-Q4_K_M.gguf --no-mmproj-offload --image-max-tokens 1024 \
   --lora-scaled ./models/loras/wsp_v4_multisurface_optimal.gguf:1.0 \
   --spec-type draft-dflash2 --spec-draft-n-max 7 --spec-draft-sampling probabilistic --spec-draft-p-min 0.0 --spec-draft-n-ubatch 64 \

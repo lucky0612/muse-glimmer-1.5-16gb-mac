@@ -13,10 +13,11 @@ set -euo pipefail
 ROOT="$(cd "$(dirname "$0")/.." && pwd)"
 SERVER="${LLAMA_SERVER_BIN:-llama-server}"
 MODEL="${MODEL_PATH:-$ROOT/models/Muse-Glimmer-1.5-30B-Abliterated-IQ2_M.gguf}"
-DRAFT="${DRAFT_PATH:-$ROOT/models/dflash-Muse-Glimmer-1.5-30B-LowVRAM-L3.gguf}"
+DRAFT="${DRAFT_PATH:-$ROOT/models/dflash2/dflash-Muse-Glimmer-1.5-30B-LowVRAM-L3.gguf}"
 WSP_LORA="${WSP_LORA_PATH:-$ROOT/models/loras/wsp_v4_multisurface_optimal.gguf}"
 PORT="${PORT:-8080}"
 
+[[ -f "$DRAFT" ]] || DRAFT="$ROOT/models/dflash-Muse-Glimmer-1.5-30B-LowVRAM-L3.gguf"
 [[ -f "$DRAFT" ]] || DRAFT="$ROOT/models/dflash2/dflash-Muse-Glimmer-1.5-30B-Squeeze-Q2_K.gguf"
 mkdir -p "$ROOT/kv_cache"
 

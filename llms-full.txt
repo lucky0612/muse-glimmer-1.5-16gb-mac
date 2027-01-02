@@ -1,6 +1,9 @@
 # Muse Glimmer 1.5 (30B) v3.0 Dual-Track — Single-Fetch Full Technical Specification (Apple Silicon `16 GB` → `192 GB+`)
 
-Canonical Hugging Face Repo: https://huggingface.co/laravi/Muse-Glimmer-1.5-30B-Abliterated-IQ2_M-GGUF
+Flagship 6-Quant GGUF Repo (IQ2_M 9.17 GiB | IQ3_M 11.90 GiB | IQ4_XS 14.28 GiB | Q4_K_M 15.88 GiB | Q6_K 21.67 GiB | Q8_0 27.58 GiB): https://huggingface.co/laravi/Muse-Glimmer-1.5-30B-Uncensored-IsoPhysics-GGUF
+Apple Silicon MLX 4-Bit Repo (5.243 bpw, BF16 Vision): https://huggingface.co/laravi/Muse-Glimmer-1.5-30B-Uncensored-MLX
+16 GB IQ2_M Archive Repo (v1.0 / v2.0 / v3.0): https://huggingface.co/laravi/Muse-Glimmer-1.5-30B-Abliterated-IQ2_M-GGUF
+Hugging Face Collection: https://huggingface.co/collections/laravi/16-gb-apple-silicon-abliterated-uncensored-muse-glimmer-6b2aaf05b432f49de27af4af
 Canonical GitHub Repo: https://github.com/lucky0612/muse-glimmer-1.5-16gb-mac
 Base Model: https://huggingface.co/meta-models/Muse-Glimmer-1.5-30B (Apache 2.0)
 All-in-One Single-Repo Package (all v1.0, v2.0 & v3.0 weights bundled in `laravi/Muse-Glimmer-1.5-30B-Abliterated-IQ2_M-GGUF`, Apache 2.0 upstream credits: ARRANCORE for `dflash2/dflash-Muse-Glimmer-1.5-30B-LowVRAM-L3.gguf`, jstarks for `loras/wsp_v4_multisurface_optimal.gguf`)

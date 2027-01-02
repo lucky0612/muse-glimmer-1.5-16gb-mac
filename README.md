@@ -1,19 +1,27 @@
-# Muse Glimmer 1.5 (30B) for Apple Silicon Macs — v3.0 Dual-Track (`IsoPhysics` + `WSP v4` + `LowVRAM-L3` + Live `128k` Omni + `Glimmer OS v3`)
+# Muse Glimmer 1.5 (30B) for Apple Silicon Macs — v3.0 Dual-Track (`IsoPhysics` `IQ2_M`→`Q8_0` · `MLX` 4-Bit · `WSP v4` · `LowVRAM-L3` · Live `128k` Omni)
 
-[![Hugging Face](https://img.shields.io/badge/HuggingFace-v3.0%20GGUF%20Weights-yellow)](https://huggingface.co/laravi/Muse-Glimmer-1.5-30B-Abliterated-IQ2_M-GGUF)
+[![HF Multi-Quant Suite](https://img.shields.io/badge/HuggingFace-6--Quant%20IsoPhysics%20GGUF-yellow)](https://huggingface.co/laravi/Muse-Glimmer-1.5-30B-Uncensored-IsoPhysics-GGUF)
+[![HF MLX 4-Bit](https://img.shields.io/badge/HuggingFace-Apple%20Silicon%20MLX%204--Bit-orange)](https://huggingface.co/laravi/Muse-Glimmer-1.5-30B-Uncensored-MLX)
+[![HF 16GB Archive](https://img.shields.io/badge/HuggingFace-16GB%20IQ2__M%20v1--v3%20Archive-lightgrey)](https://huggingface.co/laravi/Muse-Glimmer-1.5-30B-Abliterated-IQ2_M-GGUF)
 [![License: Apache 2.0](https://img.shields.io/badge/License-Apache%202.0-blue.svg)](LICENSE)
 
-`laravi/Muse-Glimmer-1.5-30B-Abliterated-IQ2_M-GGUF` + `muse-glimmer-1.5-16gb-mac` is an abliterated, vision-intact **30B dense coding & multimodal LLM stack** engineered from first principles for **16 GB to 128 GB+ Apple Silicon Macs** — combining the unbeaten **`9.17 GiB` `IsoPhysics` brain (`7.1032` WikiText-2 PPL, `KLD 0.0090`)** with **Dual-Track v3.0 execution**: **`256k` `0.0 MB`-swap Text Sprint (`20.4–32.2 tok/s`)** and **Live `128k` Omni (`30B + DFlash-2 + Vision mmproj` running simultaneously at `26.2 tok/s` Vision decode)** on a base 16 GB Apple M4.
+**English** | **[简体中文 (README.zh-CN.md)](README.zh-CN.md)**
+
+`muse-glimmer-1.5-16gb-mac` is an abliterated, vision-intact **30B dense coding & multimodal LLM stack** engineered from first principles for **16 GB to 192 GB+ Apple Silicon Macs and 12 GB–32 GB+ GPUs** — combining **418-tensor `--dkl-probe` `IsoPhysics` quantization** (`IQ2_M` `9.17 GiB` → `Q8_0` `27.58 GiB`, plus native **Apple Silicon `MLX` 4-bit** at `5.243 bpw`) with **Dual-Track v3.0 execution**: **`256k` `0.0 MB`-swap Text Sprint (`20.4–32.2 tok/s`)** and **Live `128k` Omni (`30B + DFlash-2 + Vision mmproj` running simultaneously at `26.2 tok/s` Vision decode)** on a base 16 GB Apple M4.
 
 ```bash
-# Instant 1-line Text + Vision auto-pull (llama.cpp):
-llama-server -hf laravi/Muse-Glimmer-1.5-30B-Abliterated-IQ2_M-GGUF:IQ2_M --reasoning-effort low -ngl 99 -fa on -ctk q8_0 -ctv q4_0 -c 32768 -np 1 --no-reasoning-preserve --jinja
+# Instant 1-line llama.cpp auto-pull (pick tier: IQ2_M / IQ3_M / IQ4_XS / Q4_K_M / Q6_K / Q8_0):
+llama-server -hf laravi/Muse-Glimmer-1.5-30B-Uncensored-IsoPhysics-GGUF:IQ2_M --reasoning-effort low -ngl 99 -fa on -ctk q8_0 -ctv q4_0 -c 32768 -np 1 --no-reasoning-preserve --jinja
 
-# Instant 1-command Ollama pull (requires Ollama >= 0.40.25):
-ollama run hf.co/laravi/Muse-Glimmer-1.5-30B-Abliterated-IQ2_M-GGUF:IQ2_M
+# Instant 1-command Ollama pull (16 GB Mac: :IQ2_M | 24-32 GB Mac/GPU: :Q4_K_M):
+ollama run hf.co/laravi/Muse-Glimmer-1.5-30B-Uncensored-IsoPhysics-GGUF:IQ2_M
 ```
 
-- **Download Weights on Hugging Face (v1.0, v2.0 & v3.0 all available):** [laravi/Muse-Glimmer-1.5-30B-Abliterated-IQ2_M-GGUF](https://huggingface.co/laravi/Muse-Glimmer-1.5-30B-Abliterated-IQ2_M-GGUF)
+### All Official Hugging Face Weight Repositories (Apache 2.0)
+- **Full 6-Quant `IsoPhysics` Flagship GGUF Suite (`IQ2_M 9.17 GiB` · `IQ3_M 11.90 GiB` · `IQ4_XS 14.28 GiB` · `Q4_K_M 15.88 GiB` · `Q6_K 21.67 GiB` · `Q8_0 27.58 GiB` + Vision + `DFlash-2` + `WSP v4`):** [laravi/Muse-Glimmer-1.5-30B-Uncensored-IsoPhysics-GGUF](https://huggingface.co/laravi/Muse-Glimmer-1.5-30B-Uncensored-IsoPhysics-GGUF)
+- **Apple Silicon Native `MLX` 4-Bit Companion (`5.243 bpw`, BF16 Vision):** [laravi/Muse-Glimmer-1.5-30B-Uncensored-MLX](https://huggingface.co/laravi/Muse-Glimmer-1.5-30B-Uncensored-MLX)
+- **Original 16 GB `IQ2_M` Reference Archive (`v1.0` / `v2.0` / `v3.0`):** [laravi/Muse-Glimmer-1.5-30B-Abliterated-IQ2_M-GGUF](https://huggingface.co/laravi/Muse-Glimmer-1.5-30B-Abliterated-IQ2_M-GGUF)
+- **Hugging Face Collection:** [16 GB – 192 GB Apple Silicon Uncensored Muse Glimmer](https://huggingface.co/collections/laravi/16-gb-apple-silicon-abliterated-uncensored-muse-glimmer-6b2aaf05b432f49de27af4af)
 - **AI Agents & Machine-Readable Specs:** [`llms.txt`](llms.txt) · [`llms-full.txt`](llms-full.txt) · [`AGENTS.md`](AGENTS.md)
 
 ---

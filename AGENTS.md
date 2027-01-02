@@ -1,6 +1,9 @@
-# AGENTS.md — Coding Agent Integration Contract (v3.0 Dual-Track)
+# AGENTS.md — Coding Agent Integration Contract (v3.0 Dual-Track & Multi-Quant Suite)
 
-This file provides verified runtime flags and API contracts for coding agents (Claude Code, OpenCode, Cursor, Windsurf, Cline) connecting to **`laravi/Muse-Glimmer-1.5-30B-Abliterated-IQ2_M-GGUF`** (**v3.0 Dual-Track**: `IsoPhysics` + `WSP v4` + `LowVRAM-L3` + Live `128k` Omni) on Apple Silicon Macs (`16 GB` to `128 GB+`).
+This file provides verified runtime flags and API contracts for coding agents (Claude Code, OpenCode, Cursor, Windsurf, Cline) connecting to our **Muse Glimmer 1.5 (30B) Uncensored `IsoPhysics`** suite on Apple Silicon Macs (`16 GB` to `192 GB+`) and GPUs (`12 GB` to `32 GB+`):
+- **6-Quant GGUF Flagship (`IQ2_M 9.17 GiB` · `IQ3_M 11.90 GiB` · `IQ4_XS 14.28 GiB` · `Q4_K_M 15.88 GiB` · `Q6_K 21.67 GiB` · `Q8_0 27.58 GiB`):** `https://huggingface.co/laravi/Muse-Glimmer-1.5-30B-Uncensored-IsoPhysics-GGUF`
+- **Apple Silicon Native `MLX` 4-Bit (`5.243 bpw`, BF16 Vision):** `https://huggingface.co/laravi/Muse-Glimmer-1.5-30B-Uncensored-MLX`
+- **16 GB `IQ2_M` Archive (`v1.0` / `v2.0` / `v3.0`):** `https://huggingface.co/laravi/Muse-Glimmer-1.5-30B-Abliterated-IQ2_M-GGUF`
 
 ## 1. Local OpenAI-Compatible Server Contract
 - **Base URL:** `http://127.0.0.1:8080/v1` (or `http://127.0.0.1:8088/v1` via `glimmer_os/os_daemon.py` with automatic 0W CPU prefill compression)

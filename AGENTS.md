@@ -1,8 +1,9 @@
 # AGENTS.md — Coding Agent Integration Contract (v3.0 Dual-Track & Multi-Quant Suite)
 
 This file provides verified runtime flags and API contracts for coding agents (Claude Code, OpenCode, Cursor, Windsurf, Cline) connecting to our **Muse Glimmer 1.5 (30B) Uncensored `IsoPhysics`** suite on Apple Silicon Macs (`16 GB` to `192 GB+`) and GPUs (`12 GB` to `32 GB+`):
-- **6-Quant GGUF Flagship (`IQ2_M 9.17 GiB` · `IQ3_M 11.90 GiB` · `IQ4_XS 14.28 GiB` · `Q4_K_M 15.88 GiB` · `Q6_K 21.67 GiB` · `Q8_0 27.58 GiB`):** `https://huggingface.co/laravi/Muse-Glimmer-1.5-30B-Uncensored-IsoPhysics-GGUF`
+- **6-Quant GGUF Flagship (`IQ2_M 9.17 GiB` · `IQ3_M 11.90 GiB` · `IQ4_XS 14.28 GiB` · `Q4_K_M 15.88 GiB` · `Q6_K 21.67 GiB` · `Q8_0 27.58 GiB` + root auto-`DFlash-2`):** `https://huggingface.co/laravi/Muse-Glimmer-1.5-30B-Uncensored-IsoPhysics-GGUF`
 - **Apple Silicon Native `MLX` 4-Bit (`5.243 bpw`, BF16 Vision):** `https://huggingface.co/laravi/Muse-Glimmer-1.5-30B-Uncensored-MLX`
+- **Official Ollama Registry:** `ollama run laravi/muse-glimmer-1.5-uncensored` (`Q4_K_M`) / `ollama run laravi/muse-glimmer-1.5-uncensored:iq2_m` (`16 GB Mac`)
 - **16 GB `IQ2_M` Archive (`v1.0` / `v2.0` / `v3.0`):** `https://huggingface.co/laravi/Muse-Glimmer-1.5-30B-Abliterated-IQ2_M-GGUF`
 
 ## 1. Local OpenAI-Compatible Server Contract
